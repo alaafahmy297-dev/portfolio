@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061821">
+<title>ترابط — عرض تعريفي | مدار للحلول التكنولوجية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6a80'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23f4b731'/%3E%3Cpath d='M7 21h4l3-9 4 14 3-8h4' fill='none' stroke='%23f6f1e7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   ترابط — Portfolio deck
+   ملف واحد مستقل: بدون إنترنت ولا مكتبات خارجية
+   ============================================================ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --br:#0f6a80; --br2:#1b8da8; --br3:#2fb4c9; --ac:#f4b731;
+  --ok:#22c55e; --wn:#f59e0b; --bad:#ef4444;
+  --cream:#f6f1e7; --ink:#e9f1f7; --mu:#9db2c4;
+  --sf:rgba(255,255,255,.048); --bd:rgba(255,255,255,.13);
+  --r:20px; --ease:cubic-bezier(.22,.68,.28,1);
+}
+html,body{height:100%}
+body{
+  margin:0; overflow:hidden; color:var(--ink);
+  background:#061821; line-height:1.55;
+  font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p{margin:0}
+b,strong{font-weight:800}
+::selection{background:rgba(244,183,49,.35)}
+
+/* ---------- خلفية مشتركة ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(1100px 640px at 88% -12%,rgba(47,180,201,.20),transparent 62%),
+    radial-gradient(900px 620px at -8% 112%,rgba(15,106,128,.38),transparent 62%),
+    linear-gradient(160deg,#061821 0%,#08222e 55%,#061c26 100%);
+}
+.bg::after{content:"";position:absolute;inset:-1px;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(circle at 50% 38%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(circle at 50% 38%,#000 0%,transparent 72%);
+}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.r1{width:1200px;height:1200px;top:-520px;inset-inline-start:-380px;animation:float 24s ease-in-out infinite}
+.r2{width:820px;height:820px;bottom:-500px;inset-inline-end:-260px;border-color:rgba(244,183,49,.11);animation:float 30s ease-in-out infinite reverse}
+.r3{width:460px;height:460px;top:22%;inset-inline-end:14%;border-color:rgba(47,180,201,.14)}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,26px,0)}}
+
+/* ---------- هيكل السلايدات ---------- */
+#stage{position:fixed;inset:0;z-index:1}
+.slide{
+  position:absolute;inset:0; display:grid; grid-template-columns:minmax(0,1fr); align-items:start;
+  padding:clamp(16px,4.2vmin,58px);
+  padding-bottom:clamp(66px,10vmin,96px);
+  padding-top:clamp(46px,7vmin,76px);
+  overflow-y:auto; overflow-x:hidden; touch-action:pan-y; overscroll-behavior:contain;
+  opacity:0; visibility:hidden; transform:translate3d(4%,0,0) scale(.992);
+  transition:opacity .42s ease,transform .62s var(--ease),visibility .62s;
+  pointer-events:none; scrollbar-width:thin;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.slide.out-l{transform:translate3d(-4%,0,0) scale(.992)}
+.slide.out-r{transform:translate3d(4%,0,0) scale(.992)}
+.wrap{width:100%;max-width:1240px;min-width:0;justify-self:center;margin-block:auto;
+  display:flex;flex-direction:column;gap:clamp(14px,2.4vmin,26px)}
+.wrap>*{min-width:0}
+.scroll{overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.scroll table{min-width:100%}
+
+/* ---------- أنيميشن الدخول ---------- */
+.anim{opacity:0}
+.slide.active .anim{animation:rise .66s var(--ease) both;animation-delay:calc(var(--i,0)*85ms + 110ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.slide.active .fade{animation:fade .9s ease both;animation-delay:calc(var(--i,0)*85ms + 110ms)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- نصوص ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:clamp(11px,1.55vmin,13.5px);font-weight:800;color:var(--ac);letter-spacing:.06em}
+.eyebrow::before{content:"";width:20px;height:2px;border-radius:2px;background:var(--ac)}
+.t{font-size:clamp(21px,3.7vmin,42px);line-height:1.24;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.t em{font-style:normal;color:var(--ac)}
+.lead{font-size:clamp(13px,1.92vmin,19px);color:var(--mu);max-width:74ch;text-wrap:pretty}
+.hd{display:flex;flex-direction:column;gap:9px}
+
+/* ---------- كروت ---------- */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:clamp(14px,2.2vmin,22px);
+  backdrop-filter:blur(7px);position:relative;overflow:hidden}
+.card .num{position:absolute;top:10px;inset-inline-end:14px;font:800 clamp(22px,3.4vmin,38px)/1 ui-monospace,Consolas,monospace;color:rgba(255,255,255,.08)}
+.card h3{font-size:clamp(14.5px,2.05vmin,20px);margin-bottom:6px;display:flex;align-items:center;gap:9px}
+.card p{font-size:clamp(12.5px,1.72vmin,16.5px);color:var(--mu)}
+.card .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:rgba(244,183,49,.14);color:var(--ac)}
+.card .ico svg{width:17px;height:17px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vmin,20px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vmin,20px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.7vmin,18px)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:clamp(11px,1.45vmin,13px);
+  padding:4px 11px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);background:rgba(255,255,255,.04)}
+.tag.ok{color:var(--ok);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.1)}
+.tag.wn{color:#fbbf24;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.1)}
+.tag.bad{color:#f87171;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.1)}
+
+/* ---------- الغلاف ---------- */
+.cover{min-height:min(78vh,720px);justify-content:space-between;gap:clamp(18px,4vmin,40px)}
+.cover-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.madar{display:flex;align-items:center;gap:10px;font-size:clamp(11px,1.5vmin,14px);color:var(--mu);font-weight:700}
+.mmark{width:clamp(26px,3.2vmin,34px);height:clamp(26px,3.2vmin,34px);border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--br),var(--br2));color:#fff;font-weight:800;font-size:clamp(13px,1.6vmin,17px);flex:none}
+.chip{font-size:clamp(10.5px,1.35vmin,12.5px);color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:5px 13px;background:rgba(255,255,255,.04)}
+.cover-mid{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.6vmin,16px)}
+.wordmark{display:flex;align-items:flex-end;gap:clamp(10px,1.6vmin,18px)}
+.wm{font-size:clamp(64px,13.5vmin,164px);font-weight:800;line-height:.95;letter-spacing:-.03em;color:var(--cream)}
+.dotg{width:clamp(14px,2.1vmin,24px);height:clamp(14px,2.1vmin,24px);border-radius:50%;background:var(--ac);
+  margin-bottom:clamp(10px,2.6vmin,34px);box-shadow:0 0 26px rgba(244,183,49,.55);flex:none}
+.wmlat{font-size:clamp(11px,1.75vmin,17px);font-weight:700;letter-spacing:.62em;color:rgba(246,241,231,.45);padding-inline-start:5px}
+.cover-tag{font-size:clamp(15px,2.5vmin,28px);color:rgba(246,241,231,.9);font-weight:600;max-width:34ch;line-height:1.5;text-wrap:balance}
+.cover-sub{font-size:clamp(11.5px,1.6vmin,15px);color:var(--mu);border-inline-start:2px solid var(--ac);padding-inline-start:12px}
+.cover-bot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:clamp(11px,1.45vmin,13.5px)}
+.hint{display:inline-flex;align-items:center;gap:9px}
+.kbd{border:1px solid var(--bd);border-radius:7px;padding:2px 8px;font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:rgba(255,255,255,.05);color:var(--ink)}
+.scroll-dot{width:22px;height:34px;border:1.6px solid rgba(255,255,255,.3);border-radius:12px;position:relative;flex:none}
+.scroll-dot::after{content:"";position:absolute;top:5px;inset-inline-start:50%;transform:translateX(-50%);width:4px;height:7px;border-radius:3px;background:var(--ac);animation:sd 1.8s ease-in-out infinite}
+@keyframes sd{0%,100%{opacity:.25;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,9px)}}
+
+/* ---------- نافذة المتصفح / الواجهة الفاتحة ---------- */
+.win{border-radius:clamp(14px,2vmin,22px);overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 34px 90px rgba(0,0,0,.5);direction:rtl;background:#f4f6fb}
+.winbar{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#0e2230;border-bottom:1px solid rgba(255,255,255,.08)}
+.wdot{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.wdot:nth-child(2){background:#febc2e}.wdot:nth-child(3){background:#28c840}
+.url{flex:1;text-align:center;direction:ltr;font:600 11.5px/1 ui-monospace,Consolas,monospace;color:#9db2c4;
+  background:rgba(255,255,255,.07);padding:5px 12px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.winbody{background:#f4f6fb;color:#0f1b2d;padding:clamp(11px,1.9vmin,20px)}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.panelhead h3{margin:0;font-size:clamp(13px,1.9vmin,19px);font-weight:800;color:#0f1b2d}
+.seg{display:inline-flex;gap:2px;background:#e8edf5;border-radius:10px;padding:3px}
+.seg span{font-size:clamp(9px,1.15vmin,11.5px);padding:3px 9px;border-radius:7px;color:#6b7a90;white-space:nowrap}
+.seg span.on{background:#fff;color:#0f1b2d;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.kpi{background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:9px 11px}
+.kpi small{display:block;font-size:clamp(8.5px,1.1vmin,11px);color:#6b7a90}
+.kpi b{font-size:clamp(17px,2.5vmin,27px);font-weight:800;color:#0f1b2d;line-height:1.2}
+.kpi.ok b{color:#16a34a}.kpi.wn b{color:#d97706}.kpi.bad b{color:#ef4444}
+.kpi.act{outline:2px solid #0f6a80}
+.sboxline{margin-top:9px;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e3e8f1;border-radius:11px;padding:7px 12px;color:#93a1b3;font-size:clamp(9px,1.2vmin,12px)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
+.bc{position:relative;background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;
+  overflow:hidden;transition:background .4s,border-color .4s}
+.bc::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:#8d9aae;transition:background .4s}
+.bc.UP::before{background:#16a34a}.bc.UNSTABLE::before{background:#f59e0b}.bc.DOWN::before{background:#ef4444}
+.bc.DOWN{background:linear-gradient(0deg,rgba(239,68,68,.07),rgba(239,68,68,.07)),#fff}
+.bctop{display:flex;align-items:center;gap:7px}
+.bcdot{width:8px;height:8px;border-radius:50%;background:#8d9aae;flex:none}
+.bc.UP .bcdot{background:#16a34a}.bc.UNSTABLE .bcdot{background:#f59e0b}.bc.DOWN .bcdot{background:#ef4444}
+.bcnm{flex:1;min-width:0}
+.bcnm b{display:block;font-size:clamp(9.5px,1.25vmin,12.5px);color:#0f1b2d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcnm i{display:block;font-style:normal;direction:ltr;text-align:start;font:clamp(8px,1.05vmin,10.5px)/1.4 ui-monospace,Consolas,monospace;color:#8d9aae}
+.bdg{font-size:clamp(8px,1.05vmin,10.5px);font-weight:700;padding:2px 8px;border-radius:99px;background:#eef2f8;color:#6b7a90;white-space:nowrap;transition:.35s}
+.bdg.UP{background:rgba(22,163,74,.13);color:#16a34a}
+.bdg.UNSTABLE{background:rgba(245,158,11,.16);color:#c27803}
+.bdg.DOWN{background:rgba(239,68,68,.14);color:#ef4444}
+.sp{width:100%;height:clamp(20px,2.9vmin,30px);display:block;color:#8d9aae}
+.bc.UP .sp{color:#16a34a}.bc.UNSTABLE .sp{color:#f59e0b}.bc.DOWN .sp{color:#ef4444}
+.sp path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke-dasharray:220;stroke-dashoffset:220}
+.slide.active .sp path{animation:draw 1.5s var(--ease) forwards;animation-delay:calc(var(--i,0)*90ms + 420ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bcm{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.bcm small{display:block;font-size:clamp(7.5px,1vmin,9.5px);color:#8d9aae}
+.bcm b{font-size:clamp(9.5px,1.3vmin,12.5px);color:#0f1b2d;direction:ltr;display:inline-block}
+.bcf{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#8d9aae;font-size:clamp(7.5px,1vmin,10px)}
+.devchip{font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(22,163,74,.12);color:#16a34a}
+.devchip.off{background:rgba(141,154,174,.16);color:#6b7a90}
+.devchip.bad{background:rgba(239,68,68,.12);color:#ef4444}
+.mocktoast{position:absolute;inset-inline-end:14px;bottom:14px;max-width:74%;background:#121b2e;color:#e8eef9;
+  border-inline-start:4px solid var(--wn);border-radius:12px;padding:9px 13px;font-size:clamp(9px,1.2vmin,12px);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);transition:.45s var(--ease);pointer-events:none;direction:rtl}
+.mocktoast.show{opacity:1;transform:none}
+.mocktoast.danger{border-color:var(--bad)}.mocktoast.ok{border-color:var(--ok)}
+
+/* ---------- جهاز الأندرويد ---------- */
+.phone{width:clamp(186px,25vmin,250px);aspect-ratio:9/19.2;border-radius:clamp(26px,3.4vmin,38px);background:#0a1420;
+  border:clamp(6px,0.9vmin,9px) solid #16232f;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
+  padding:clamp(9px,1.3vmin,13px) clamp(7px,1vmin,10px);position:relative;flex:none;
+  display:flex;flex-direction:column;gap:5px;overflow:hidden;color:#0f1b2d;background:#f4f6fb}
+.phone::before{content:"";position:absolute;top:6px;inset-inline-start:50%;transform:translateX(-50%);width:34%;height:5px;border-radius:9px;background:#16232f;opacity:.55;z-index:2}
+.pstatus{display:flex;justify-content:space-between;font-size:7px;color:#6b7a90;padding:2px 3px 0}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.phead b{font-size:13px;font-weight:800}
+.phead span{font-size:7.5px;color:#6b7a90}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+.pk div{background:#fff;border:1px solid #e3e8f1;border-radius:7px;padding:4px 5px}
+.pk small{display:block;font-size:6px;color:#8d9aae;line-height:1.3}
+.pk b{font-size:10.5px;line-height:1.2}
+.pk .ok b{color:#16a34a}.pk .wn b{color:#d97706}.pk .bad b{color:#ef4444}
+.psearch{background:#fff;border:1px solid #e3e8f1;border-radius:8px;padding:5px 8px;color:#93a1b3;font-size:7.5px;margin-top:2px}
+.pc{background:#fff;border:1px solid #e3e8f1;border-radius:9px;padding:5px 7px;position:relative;overflow:hidden;margin-top:1px}
+.pc::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:#16a34a}
+.pc.dn::before{background:#ef4444}.pc.un::before{background:#f59e0b}
+.pct{display:flex;align-items:center;gap:4px}
+.pct b{font-size:8px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct span{font-size:6px;font-weight:700;padding:1px 5px;border-radius:99px;background:rgba(22,163,74,.13);color:#16a34a}
+.pct span.dn{background:rgba(239,68,68,.14);color:#ef4444}
+.pct span.un{background:rgba(245,158,11,.16);color:#c27803}
+.pcm{display:flex;gap:7px;margin-top:2px;font-size:6px;color:#8d9aae}
+.pcm b{display:block;font-size:8px;color:#0f1b2d}
+.pnav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;background:#eef2f8;border-radius:9px;padding:5px 4px 6px;font-size:5.6px;color:#8d9aae;text-align:center}
+.pnav .on{color:#0f6a80;font-weight:800}
+.pnav i{display:block;font-style:normal;font-size:9px;line-height:1.1}
+
+/* ---------- تليجرام ---------- */
+.tg{background:#17212b;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tghead{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#1f2c38;border-bottom:1px solid rgba(255,255,255,.07)}
+.tgav{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--br),var(--br2));display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:none}
+.tghead b{font-size:12.5px;display:block}
+.tghead small{font-size:10px;color:#7d8f9f}
+.tgbody{padding:12px 14px;display:flex;flex-direction:column;gap:9px;background:
+  radial-gradient(circle at 20% 10%,rgba(47,180,201,.09),transparent 55%),#17212b}
+.tmsg{background:#24313e;border-radius:12px;border-start-start-radius:3px;padding:9px 12px;font-size:clamp(10.5px,1.45vmin,13.5px);line-height:1.75;position:relative;align-self:flex-start;max-width:92%}
+.tmsg.up{background:#1d3a33}
+.tmsg time{display:block;text-align:end;font-size:9px;color:#7d8f9f;margin-top:3px}
+.wave{display:flex;align-items:flex-end;gap:4px;height:42px;margin-top:8px}
+.wave i{width:5px;border-radius:3px;background:linear-gradient(180deg,var(--ac),rgba(244,183,49,.35));animation:wv 1.15s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}
+.wave i:nth-child(5){animation-delay:.15s}.wave i:nth-child(6){animation-delay:.05s}.wave i:nth-child(7){animation-delay:.25s}
+@keyframes wv{0%,100%{height:14%}50%{height:100%}}
+
+/* ---------- جداول فاتحة ---------- */
+.light{background:#fff;color:#0f1b2d;border-radius:clamp(14px,2vmin,20px);padding:clamp(12px,2vmin,20px);box-shadow:0 24px 60px rgba(0,0,0,.35);direction:rtl;min-width:0}
+.tbl{width:100%;border-collapse:collapse;font-size:clamp(9px,1.25vmin,12.5px)}
+.tbl th{background:#eef2f8;color:#5b6b80;font-weight:700;padding:clamp(5px,.9vmin,9px) clamp(6px,1vmin,11px);text-align:start;white-space:nowrap;
+  font-size:clamp(8.5px,1.1vmin,11.5px)}
+.tbl td{padding:clamp(5px,.95vmin,9px) clamp(6px,1vmin,11px);border-bottom:1px solid #edf1f7;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl b{font-weight:800}
+.upbar{display:flex;align-items:center;gap:7px;min-width:96px}
+.upbar .tr{flex:1;height:5px;border-radius:4px;background:#e8edf5;overflow:hidden;min-width:44px}
+.upbar .tr i{display:block;height:100%;border-radius:4px;background:#16a34a;width:0}
+.slide.active .upbar .tr i{animation:grow 1.1s var(--ease) forwards;animation-delay:calc(var(--i,0)*80ms + 420ms)}
+@keyframes grow{to{width:var(--w)}}
+.mono{direction:ltr;text-align:start;font-family:ui-monospace,Consolas,monospace;color:#6b7a90}
+
+/* ---------- Excel ---------- */
+.xl{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);direction:rtl;color:#0f1b2d}
+.xlhead{background:#217346;color:#fff;padding:7px 13px;display:flex;align-items:center;gap:9px;font-size:clamp(9px,1.2vmin,12px);font-weight:700}
+.xlgrid{width:26px;height:17px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:1px}
+.xlgrid i{background:rgba(255,255,255,.85);border-radius:1px}
+.xltabs{display:flex;gap:1px;background:#f3f4f6;border-bottom:1px solid #d1d5db;overflow-x:auto;scrollbar-width:none}
+.xltabs span{padding:5px 11px;font-size:clamp(8px,1.05vmin,10.5px);color:#4b5563;white-space:nowrap;border-top:2px solid transparent}
+.xltabs span.on{background:#fff;color:#217346;font-weight:800;border-top-color:#217346}
+.xlt{width:100%;border-collapse:collapse;font-size:clamp(7.5px,1.05vmin,10.5px);font-family:"Segoe UI",Arial,sans-serif}
+.xlt th{background:#1f3a5f;color:#fff;padding:4px 7px;font-weight:700;text-align:center;white-space:nowrap;font-size:clamp(7px,1vmin,10px)}
+.xlt td{border:1px solid #e5e7eb;padding:3px 7px;text-align:center;white-space:nowrap}
+.xlt td.nm{text-align:start;font-weight:700}
+.xlt .good{background:#d5f5e3;color:#15803d;font-weight:700}
+.xlt .bad{background:#fadbd8;color:#b91c1c;font-weight:700}
+.xlt tr:nth-child(even) td{background:#fafbfc}
+.xlt tr:nth-child(even) td.good{background:#d5f5e3}
+.xlt tr:nth-child(even) td.bad{background:#fadbd8}
+
+/* ---------- الأجهزة ---------- */
+.dchip{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #e3e8f1;font-size:clamp(9px,1.2vmin,12px)}
+.dchip .dd{width:7px;height:7px;border-radius:50%;background:#16a34a;flex:none}
+.dchip.warn .dd{background:#f59e0b}.dchip.off .dd{background:#a3b1c2}
+.dchip .dt{flex:1;min-width:0;font-weight:700;color:#0f1b2d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dchip .di{direction:ltr;font:clamp(8px,1vmin,10.5px) ui-monospace,Consolas,monospace;color:#8d9aae}
+.dchip .db{font-size:clamp(7.5px,.95vmin,9.5px);font-weight:700;padding:1px 7px;border-radius:99px;background:#eef2f8;color:#6b7a90;white-space:nowrap}
+.dchip .db.on{background:rgba(22,163,74,.12);color:#16a34a}
+
+/* ---------- شريط آخر 8 فحوصات ---------- */
+.ttl{display:flex;align-items:center;gap:clamp(12px,2.2vmin,24px);flex-wrap:wrap;justify-content:space-between}
+.tdots{display:flex;align-items:center;gap:6px}
+.tdot{width:clamp(10px,1.5vmin,15px);height:clamp(10px,1.5vmin,15px);border-radius:50%;background:var(--mu);opacity:.85;
+  animation:tdp 2.6s ease-in-out infinite}
+.tdot.ok{background:var(--ok)}.tdot.wn{background:var(--wn)}.tdot.bad{background:var(--bad)}
+.tdot:nth-child(2){animation-delay:.15s}.tdot:nth-child(3){animation-delay:.3s}.tdot:nth-child(4){animation-delay:.45s}
+.tdot:nth-child(5){animation-delay:.6s}.tdot:nth-child(6){animation-delay:.75s}.tdot:nth-child(7){animation-delay:.9s}
+.tdot:nth-child(8){animation-delay:1.05s}
+@keyframes tdp{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.22);opacity:1}}
+.tlbl{font-size:clamp(11px,1.4vmin,13.5px);color:var(--mu)}
+
+/* ---------- مخطط الأمان ---------- */
+.flow{display:flex;align-items:center;gap:clamp(8px,1.6vmin,16px);flex-wrap:wrap;justify-content:center}
+.fnode{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:clamp(10px,1.7vmin,16px) clamp(12px,2vmin,20px);text-align:center;min-width:clamp(110px,15vmin,160px)}
+.fnode b{display:block;font-size:clamp(11px,1.5vmin,14px)}
+.fnode small{direction:ltr;display:block;font:clamp(9px,1.15vmin,11px) ui-monospace,Consolas,monospace;color:var(--mu);margin-top:3px}
+.flink{position:relative;flex:1;min-width:80px;height:2px;background:linear-gradient(90deg,transparent,rgba(244,183,49,.55),transparent);border-radius:2px}
+.flink i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac);animation:travel 2.6s linear infinite}
+.flink i:nth-child(2){animation-delay:1.3s}
+@keyframes travel{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.flink span{position:absolute;inset-inline-start:50%;transform:translateX(-50%);top:-24px;font-size:clamp(8px,.95vmin,10px);color:var(--mu);white-space:nowrap}
+
+/* ---------- الأرقام ---------- */
+.stat{text-align:center;padding:clamp(12px,2.2vmin,24px);border-radius:var(--r);background:var(--sf);border:1px solid var(--bd);position:relative;overflow:hidden}
+.stat b{display:block;font-size:clamp(34px,6.4vmin,72px);font-weight:800;line-height:1;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b i{font-style:normal;font-size:.45em;font-weight:800}
+.stat>span{display:block;margin-top:7px;font-size:clamp(10px,1.3vmin,13px);color:var(--mu)}
+
+/* ---------- ختام ---------- */
+.contact{display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--bd)}
+.crow .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(244,183,49,.13);color:var(--ac);flex:none}
+.crow .ci svg{width:17px;height:17px}
+.crow small{display:block;font-size:10.5px;color:var(--mu)}
+.crow b{font-size:clamp(12px,1.55vmin,15px);font-weight:700}
+.crow a{color:inherit;text-decoration:none;direction:ltr;unicode-bidi:plaintext;display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ac);color:#20180a;border:0;border-radius:13px;
+  padding:12px 22px;font:inherit;font-weight:800;font-size:clamp(12px,1.5vmin,15px);text-decoration:none;cursor:pointer;
+  box-shadow:0 14px 34px rgba(244,183,49,.28);transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.copyright{font-size:clamp(10px,1.25vmin,12px);color:rgba(157,178,196,.75);text-align:center;margin-top:4px}
+
+/* ---------- شريط التحكم ---------- */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:6;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--br3),var(--ac));
+  box-shadow:0 0 14px rgba(244,183,49,.55);transition:width .45s var(--ease)}
+.hudtop{position:fixed;top:0;inset-inline:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px clamp(14px,3.4vmin,40px);pointer-events:none}
+.hudbrand{display:flex;align-items:center;gap:8px;font-size:clamp(10px,1.3vmin,12.5px);color:rgba(233,241,247,.62);font-weight:700}
+.hudbrand .mmini{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:10px;
+  background:linear-gradient(135deg,var(--br),var(--br2));color:#fff;font-weight:800}
+.hudtitle{font-size:clamp(9.5px,1.2vmin,11.5px);color:rgba(157,178,196,.55);direction:rtl;pointer-events:none}
+.hudbot{position:fixed;bottom:0;inset-inline:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px clamp(14px,3.4vmin,40px);padding-bottom:max(10px,env(safe-area-inset-bottom));pointer-events:none}
+.hudleft,.hudright{display:flex;align-items:center;gap:10px;pointer-events:auto}
+.dots{display:flex;align-items:center;gap:6px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.22);transition:.28s}
+.dots button.on{width:24px;border-radius:5px;background:var(--ac);box-shadow:0 0 10px rgba(244,183,49,.5)}
+.count{font:700 11.5px/1 ui-monospace,Consolas,monospace;color:rgba(157,178,196,.8);direction:ltr;letter-spacing:.04em}
+.count b{color:var(--ac)}
+.navbtn{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(8,22,32,.62);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;transition:.2s;backdrop-filter:blur(10px);padding:0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.navbtn:hover{background:rgba(8,22,32,.82);border-color:rgba(255,255,255,.4)}
+.navbtn:disabled{opacity:.28;cursor:default}
+.navbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- استجابة الشاشات ---------- */
+@media(max-width:1080px){
+  .g4,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .slide{padding-bottom:76px;padding-top:44px}
+  .cover{min-height:auto}
+  .wm{font-size:clamp(58px,17vmin,110px)}
+}
+@media(max-width:640px){
+  .bgrid{grid-template-columns:minmax(0,1fr)}
+  .bc:nth-child(n+4){display:none}
+  .kpi{padding:7px 9px}
+  .url{display:none}
+  .winbar{justify-content:flex-start}
+  .dots button{width:6px;height:6px}
+  .dots button.on{width:16px}
+  .navbtn{width:46px;height:46px}
+  .hudtitle{display:none}
+  .tmsg{max-width:100%}
+  .mocktoast{display:none}
+  .winbody{padding:10px}
+  .seglike{display:none}
+}
+@media(max-width:960px){
+  .mocktoast{display:none}
+}
+@media(max-width:560px){
+  .seg{display:none}
+  .cover{min-height:auto;gap:18px}
+  .wm{font-size:clamp(52px,19vmin,96px)}
+  .cover-tag{font-size:clamp(14px,4.2vmin,22px)}
+}
+@media(max-width:430px){
+  .dots{display:none}
+  .stat b{font-size:clamp(30px,15vw,52px)}
+}
+@media(max-height:470px) and (orientation:landscape){
+  .slide{padding-top:32px;padding-bottom:56px}
+  .cover{gap:10px;min-height:auto}
+  .cover-mid{gap:6px}
+  .cover .lead,.lead{display:none}
+  .wm{font-size:clamp(38px,9vmin,64px)}
+  .wmlat{font-size:10px}
+  .cover-tag{font-size:clamp(12px,3.2vmin,17px);max-width:44ch}
+  .hd{gap:5px}
+  .t{font-size:clamp(17px,4.6vmin,26px)}
+  .eyebrow{font-size:10.5px}
+  .cover-bot{font-size:10.5px}
+  .scroll-dot{display:none}
+  .mocktoast{display:none}
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
+  .anim{opacity:1}
+  .sp path{stroke-dashoffset:0}
+  .upbar .tr i{width:var(--w)}
+}
+</style>
+<noscript><style>
+  .slide{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;min-height:100vh;pointer-events:auto}
+  .anim{opacity:1}
+  .prog,.hudtop,.hudbot{display:none}
+  body{overflow:auto}
+  #stage{position:static}
+</style></noscript>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <span class="ring r1"></span>
+  <span class="ring r2"></span>
+  <span class="ring r3"></span>
+</div>
+
+<div id="stage">
+
+<!-- ============ 01 — الغلاف ============ -->
+<section class="slide cover-slide" data-title="ترابط — عرض تعريفي">
+  <div class="wrap cover">
+    <div class="cover-top anim" style="--i:0">
+      <div class="madar"><span class="mmark">M</span> مدار للحلول التكنولوجية</div>
+      <div class="chip">عرض تعريفي · 2026</div>
+    </div>
+
+    <div class="cover-mid">
+      <div class="wordmark anim" style="--i:1">
+        <span class="dotg"></span>
+        <span class="wm">ترابط</span>
+      </div>
+      <div class="wmlat anim" style="--i:2">T A R A B U T</div>
+      <p class="cover-tag anim" style="--i:3">اعرف إن الفرع انقطع… قبل ما حد يشتكي</p>
+      <div class="cover-sub anim" style="--i:4">نظام مراقبة اتصال الفروع عبر الـ VPN — ويب + تطبيق أندرويد</div>
+    </div>
+
+    <div class="cover-bot anim" style="--i:5">
+      <div class="hint"><span class="kbd">←</span> <span class="kbd">→</span> أو اسحب للتنقل · <span class="kbd">F</span> ملء الشاشة</div>
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — المشكلة ============ -->
+<section class="slide" data-title="المشكلة">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">المشكلة</span>
+      <h2 class="t anim" style="--i:1">الفرع بيقطع… وإحنا <em>آخر من يعرف</em></h2>
+      <p class="lead anim" style="--i:2">كل فرع مربوط بالمركز عبر VPN. لحظة ما الخط يقع، الشغل بيقف — بس مفيش حد بياخد باله غير لما العميل يتصل.</p>
+    </div>
+
+    <div class="g3">
+      <div class="card anim" style="--i:3">
+        <span class="num">01</span>
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> العلم بعد فوات الأوقات</h3>
+        <p>الفرع ممكن يفضل منقطع ساعات قبل ما حد يحس. أول واحد يعرف غالبًا هو العميل.</p>
+      </div>
+      <div class="card anim" style="--i:4">
+        <span class="num">02</span>
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> كذا فرع في نفس الوقت</h3>
+        <p>مين شغّال دلوقتي؟ مين متذبذب؟ مين واقف؟ مفيش صورة واحدة تجاوب على السؤال ده.</p>
+      </div>
+      <div class="card anim" style="--i:5">
+        <span class="num">03</span>
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13h6M9 17h4"/></svg></span> مفيش سجل ولا إثبات</h3>
+        <p>قطعت امتى؟ وكام مرة الشهر ده؟ ولو العميل سأل، مين اللي يوريه تقرير؟</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 — الحل ============ -->
+<section class="slide" data-title="الحل">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">الحل</span>
+      <h2 class="t anim" style="--i:1">برنامج واحد على سيرفر الشركة… <em>بيراقب كل الفروع</em></h2>
+      <p class="lead anim" style="--i:2">ترابط بيفحص كل فرع كل 15 ثانية، وبيصنّف حالته، وبيبعتلك تنبيه أول ما يحصل انقطاع — وبيحتفظ بالسجل كله عشان التقارير تثبت مستوى الخدمة.</p>
+    </div>
+
+    <div class="g3">
+      <div class="card anim" style="--i:3">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+        <h3>فحص مستمر</h3>
+        <p>ping كل 15 ثانية للفرع عبر الـ VPN، وفحص TCP بديل لو الـ ICMP مقفول على الفرع.</p>
+      </div>
+      <div class="card anim" style="--i:4">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+        <h3>تنبيه فوري</h3>
+        <p>تليجرام + إشعار على الشاشة + صوت، أول ما الفرع يقع أو يتذبذب — بلغة مفهومة.</p>
+      </div>
+      <div class="card anim" style="--i:5">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3>تقارير تُثبت</h3>
+        <p>توفر كل فرع، الانقطاعات، أطول انقطاع، وتقييم مستقر/غير مستقر — وتصدير Excel.</p>
+      </div>
+    </div>
+
+    <div class="g2 anim" style="--i:6">
+      <div class="card" style="padding-block:12px">
+        <p style="font-size:clamp(11px,1.4vmin,14px)"><b style="color:var(--ink)">مين بيستخدمه؟</b> فريق IT / الشبكة — كل المستخدمين بنفس الصلاحيات، وكل مستخدم جديد بيغيّر كلمة باسورده أول دخول.</p>
+      </div>
+      <div class="card" style="padding-block:12px">
+        <p style="font-size:clamp(11px,1.4vmin,14px)"><b style="color:var(--ink)">بيشتغل فين؟</b> على سيرفر الشركة (Windows أو Linux) — من المتصفح على أي جهاز في الشبكة، ومن الموبايل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 — اللوحة الحية ============ -->
+<section class="slide" data-title="لوحة المراقبة">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">لوحة المراقبة</span>
+      <h2 class="t anim" style="--i:1">كل الفروع على <em>شاشة واحدة</em></h2>
+      <p class="lead anim" style="--i:2">حالة كل فرع لحظيًا: متصل، غير مستقر، منقطع — مع زمن الاستجابة وفقد الحزم وعدد انقطاعات اليوم.</p>
+    </div>
+
+    <div class="win anim" style="--i:3">
+      <div class="winbar"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><div class="url">tarabut.local:8080</div></div>
+      <div class="winbody" style="position:relative">
+        <div class="panelhead">
+          <h3>لوحة المراقبة</h3>
+          <div class="seg"><span class="on">عادي</span><span>مضغوط</span><span>مصغّر</span><span>تلقائي</span></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi act" id="kAll"><small>الكل</small><b>12</b></div>
+          <div class="kpi ok" id="kUp"><small>متصل</small><b>9</b></div>
+          <div class="kpi wn" id="kUn"><small>غير مستقر</small><b>2</b></div>
+          <div class="kpi bad" id="kDn"><small>منقطع</small><b>1</b></div>
+        </div>
+        <div class="sboxline">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          بحث بالاسم أو الـ IP
+        </div>
+        <div class="bgrid" id="bgrid"></div>
+        <div class="mocktoast" id="mocktoast"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 — منطق التقييم ============ -->
+<section class="slide" data-title="منطق التقييم">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">منطق التقييم</span>
+      <h2 class="t anim" style="--i:1">إزاي ترابط يقرر إن الفرع <em>«واقع»</em>؟</h2>
+      <p class="lead anim" style="--i:2">مش كل تأخير يبقى انقطاع. فيه قواعد واضحة عشان التنبيهات تبقى دقيقة ومش مزعجة.</p>
+    </div>
+
+    <div class="g3">
+      <div class="card anim" style="--i:3;border-color:rgba(34,197,94,.3)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="tag ok">متصل</span></div>
+        <h3 style="margin-bottom:4px">الفرع شغّال كويس</h3>
+        <p>رد على الفحص، وفقد الحزم أقل من 20%، وزمن الاستجابة أقل من 200ms.</p>
+      </div>
+      <div class="card anim" style="--i:4;border-color:rgba(245,158,11,.32)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="tag wn">غير مستقر</span></div>
+        <h3 style="margin-bottom:4px">شغّال… بس بضهره</h3>
+        <p>متوسط آخر 8 فحوصات: فقد ≥ 20% أو زمن استجابة أكبر من 200ms.</p>
+      </div>
+      <div class="card anim" style="--i:5;border-color:rgba(239,68,68,.32)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="tag bad">منقطع</span></div>
+        <h3 style="margin-bottom:4px">مفيش رد خالص</h3>
+        <p>فحصين فاشلين ورا بعض. أول ما يرجع، التقييم بيبدأ من جديد.</p>
+      </div>
+    </div>
+
+    <div class="card anim" style="--i:6">
+      <div class="ttl">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="tag">دورة الفحص</span>
+          <b style="font-size:clamp(12.5px,1.7vmin,16px)">3 حزم ping كل 15 ثانية</b>
+        </div>
+        <div style="display:flex;align-items:center;gap:clamp(10px,1.8vmin,18px);flex-wrap:wrap">
+          <span class="tlbl">آخر 8 فحوصات:</span>
+          <div class="tdots" aria-hidden="true">
+            <i class="tdot ok"></i><i class="tdot ok"></i><i class="tdot wn"></i><i class="tdot wn"></i>
+            <i class="tdot ok"></i><i class="tdot wn"></i><i class="tdot ok"></i><i class="tdot ok"></i>
+          </div>
+          <span class="tag wn">الحكم: غير مستقر</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 — الأجهزة ============ -->
+<section class="slide" data-title="الأجهزة">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">الأجهزة</span>
+      <h2 class="t anim" style="--i:1">مش الفرع بس… <em>كل جهاز جوه الفرع</em></h2>
+      <p class="lead anim" style="--i:2">سيرفر الكاشير، الكاميرات، الاكس بوينت، وكمان عنوان VPN بديل — كل واحد بيتابَع لوحده، وتقدر تحدد لكل جهاز إذا كان يبعتلك تنبيه ولا لأ.</p>
+    </div>
+
+    <div class="g2" style="align-items:start">
+      <div class="light anim" style="--i:3">
+        <div class="panelhead" style="margin-bottom:6px">
+          <h3>الأجهزة والعناوين — فرع المعادي</h3>
+          <span style="font-size:9px;color:#8d9aae">4 أجهزة</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+          <div class="dchip"><span class="dd"></span><span class="dt">سيرفر الكاشير</span><span class="di">10.10.x.x</span><span class="db on">تنبيه شغال</span></div>
+          <div class="dchip off"><span class="dd"></span><span class="dt">كاميرات المراقبة</span><span class="di">10.10.x.x</span><span class="db">بدون تنبيه</span></div>
+          <div class="dchip warn"><span class="dd"></span><span class="dt">اكسس بوينت الاستقبال</span><span class="di">10.10.x.x</span><span class="db on">تنبيه شغال</span></div>
+          <div class="dchip"><span class="dd"></span><span class="dt">عنوان Tailscale بديل</span><span class="di">tarabut.local</span><span class="db on">تنبيه شغال</span></div>
+        </div>
+        <p style="margin-top:10px;font-size:clamp(9px,1.15vmin,11.5px);color:#8d9aae">
+          الجهاز غير المستقر بيظهر برتقالي في اللوحة والتطبيق على طول.
+        </p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:clamp(10px,1.6vmin,16px)">
+        <div class="card anim" style="--i:4">
+          <h3>تنبيه لكل جهاز على حدة</h3>
+          <p>الكاميرات بتتابَع وتظهر في التقارير، بس من غير صوت ولا تليجرام — والسيرفر بيبعت تنبيه.</p>
+        </div>
+        <div class="card anim" style="--i:5">
+          <h3>الفرع واقع؟ الأجهزة «غير متاحة»</h3>
+          <p>عشان ما يجيلكش 20 تنبيه في نفس اللحظة — الفرع نفسه هو اللي بيبعت تنبيه واحد.</p>
+        </div>
+        <div class="card anim" style="--i:6">
+          <h3>عناوين بديلة مستقلة</h3>
+          <p>Tailscale أو Radmin أو أي عنوان احتياطي بيتابَع كأنه جهاز لوحده، عشان تعرف الخط البديل شغّال ولا لأ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 — التنبيهات ============ -->
+<section class="slide" data-title="التنبيهات">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">التنبيهات</span>
+      <h2 class="t anim" style="--i:1">التنبيه بيوصلك… <em>قبل ما العميل يكلمك</em></h2>
+      <p class="lead anim" style="--i:2">رسالة واضحة فيها اسم الفرع والـ IP ونوع المشكلة، وكمان إشعار على شاشة اللوحة وصوت تنبيه تختاره بنفسك.</p>
+    </div>
+
+    <div class="g2" style="align-items:center">
+      <div class="anim" style="--i:3">
+        <div class="tg">
+          <div class="tghead">
+            <span class="tgav">ت</span>
+            <div style="flex:1"><b>تنبيهات ترابط</b><small>بوت تليجرام · متصل</small></div>
+            <span style="font-size:16px;color:#7d8f9f">⋯</span>
+          </div>
+          <div class="tgbody">
+            <div class="tmsg">🔴 انقطاع: فرع طنطا (10.10.x.x) لا يستجيب<time>14:22</time></div>
+            <div class="tmsg up">🟢 عاد الاتصال: فرع طنطا (10.10.x.x) — مدة المشكلة 12 دقيقة<time>14:34</time></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:clamp(10px,1.6vmin,16px)">
+        <div class="card anim" style="--i:4">
+          <h3>تليجرام</h3>
+          <p>لغة الرسائل عربي أو إنجليزي، وتختار أنواع التنبيهات: انقطاع / عدم استقرار / رجوع الاتصال. فيه زرار «رسالة تجريبية» للتأكد إن كل حاجة شغالة.</p>
+        </div>
+        <div class="card anim" style="--i:5">
+          <h3>صوت وإشعار</h3>
+          <p>5 نغمات + مستوى صوت + كتم، وصوت هادي عند رجوع الاتصال. الإشعار بيظهر على شاشة اللوحة طول ما هي مفتوحة.</p>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="card anim" style="--i:6">
+          <h3>وإيميل كمان</h3>
+          <p>اختياري: نفس التنبيه يتبعت على إيميل، ومن غير أي إعداد إضافي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 — التقارير ============ -->
+<section class="slide" data-title="التقارير">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">التقارير</span>
+      <h2 class="t anim" style="--i:1">مين كان <em>مستقر فعلًا</em> خلال الفترة؟</h2>
+      <p class="lead anim" style="--i:2">حدد الفترة (اليوم / 7 أيام / 30 يوم)، وترابط يطلعلك نسبة التوفر والانقطاعات وتقييم كل فرع — بمعيار واضح ومكتوب.</p>
+    </div>
+
+    <div class="light anim" style="--i:3">
+      <div class="kpis" style="margin-bottom:12px">
+        <div class="kpi"><small>متوسط التوفر</small><b>99.42%</b></div>
+        <div class="kpi bad"><small>إجمالي الانقطاعات</small><b>7</b></div>
+        <div class="kpi ok"><small>فروع مستقرة</small><b>10</b></div>
+        <div class="kpi wn"><small>فروع غير مستقرة</small><b>2</b></div>
+      </div>
+      <div class="scroll" style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>الفرع</th><th>التوفر</th><th>الانقطاعات</th><th>أطول انقطاع</th><th>الاستجابة</th><th>التقييم</th></tr></thead>
+          <tbody>
+            <tr style="--i:0"><td><b>فرع المعادي</b></td><td><div class="upbar"><span>99.98%</span><div class="tr"><i style="--w:99.98%"></i></div></div></td><td>0</td><td>—</td><td class="mono">12 ms</td><td><span class="tag ok">مستقر</span></td></tr>
+            <tr style="--i:1"><td><b>فرع مدينة نصر</b></td><td><div class="upbar"><span>99.71%</span><div class="tr"><i style="--w:99.71%"></i></div></div></td><td>1</td><td>18 دقيقة</td><td class="mono">21 ms</td><td><span class="tag ok">مستقر</span></td></tr>
+            <tr style="--i:2"><td><b>فرع الإسكندرية</b></td><td><div class="upbar"><span>96.40%</span><div class="tr"><i style="--w:96.4%;background:#f59e0b"></i></div></div></td><td>2</td><td>1 ساعة 12 دقيقة</td><td class="mono">268 ms</td><td><span class="tag wn">غير مستقر</span></td></tr>
+            <tr style="--i:3"><td><b>فرع طنطا</b></td><td><div class="upbar"><span>93.10%</span><div class="tr"><i style="--w:93.1%;background:#ef4444"></i></div></div></td><td>4</td><td>2 ساعة 05 دقيقة</td><td class="mono">—</td><td><span class="tag bad">غير مستقر</span></td></tr>
+            <tr style="--i:4"><td><b>فرع المنصورة</b></td><td><div class="upbar"><span>99.99%</span><div class="tr"><i style="--w:99.99%"></i></div></div></td><td>0</td><td>—</td><td class="mono">9 ms</td><td><span class="tag ok">مستقر</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;font-size:clamp(9px,1.15vmin,11.5px);color:#8d9aae">
+        معيار الاستقرار: توفر ≥ 99% و(انقطاعات + تذبذب) أقل من 3 أحداث في اليوم — والمعيار ده مكتوب جوه ملف التقرير نفسه.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 — Excel ============ -->
+<section class="slide" data-title="تقرير Excel">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">تقرير Excel</span>
+      <h2 class="t anim" style="--i:1">تقرير جاهز <em>للإدارة</em>… بضغطة</h2>
+      <p class="lead anim" style="--i:2">ملف Excel تفصيلي بـ 6 شيتات ومعادلات محسوبة — بينزل من الموقع أو من التطبيق، ويتشارك على واتساب أو إيميل.</p>
+    </div>
+
+    <div class="g2" style="align-items:start">
+      <div class="anim" style="--i:3">
+        <div class="xl">
+          <div class="xlhead"><span class="xlgrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> tarabut_report_2026-11-01_2026-11-07.xlsx</div>
+          <div class="xltabs">
+            <span>معلومات التقرير</span><span class="on">ملخص الفروع</span><span>الانقطاعات التفصيلية</span><span>التقرير اليومي</span><span>الاستقرار</span><span>الأجهزة</span>
+          </div>
+          <table class="xlt">
+            <thead><tr><th>الفرع</th><th>IP</th><th>نسبة التوفر</th><th>مرات الانقطاع</th><th>إجمالي الانقطاع (دقيقة)</th><th>أطول انقطاع</th><th>التقييم</th></tr></thead>
+            <tbody>
+              <tr><td class="nm">فرع المعادي</td><td dir="ltr">10.10.x.x</td><td>99.98%</td><td>0</td><td>0.5</td><td>0.5</td><td class="good">مستقر</td></tr>
+              <tr><td class="nm">فرع مدينة نصر</td><td dir="ltr">10.10.x.x</td><td>99.71%</td><td>1</td><td>18.2</td><td>18.2</td><td class="good">مستقر</td></tr>
+              <tr><td class="nm">فرع الإسكندرية</td><td dir="ltr">10.10.x.x</td><td>96.40%</td><td>2</td><td>72.0</td><td>41.5</td><td class="bad">غير مستقر</td></tr>
+              <tr><td class="nm">فرع طنطا</td><td dir="ltr">10.10.x.x</td><td>93.10%</td><td>4</td><td>125.4</td><td>62.0</td><td class="bad">غير مستقر</td></tr>
+              <tr><td class="nm">فرع المنصورة</td><td dir="ltr">10.10.x.x</td><td>99.99%</td><td>0</td><td>0.0</td><td>0.0</td><td class="good">مستقر</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:clamp(9px,1.4vmin,14px)">
+        <div class="card anim" style="--i:4">
+          <h3>6 شيتات جاهزة</h3>
+          <p>معلومات التقرير · ملخص الفروع · الانقطاعات التفصيلية · التقرير اليومي · الاستقرار · الأجهزة.</p>
+        </div>
+        <div class="card anim" style="--i:5">
+          <h3>معادلات مش أرقام ثابتة</h3>
+          <p>متوسط الانقطاع ونسبة «أحداث/يوم» والتقييم — كله معادلات Excel، تقدر تفلتر وتعدّل وتشتغل على الملف.</p>
+        </div>
+        <div class="card anim" style="--i:6">
+          <h3>مشاركة من الموبايل</h3>
+          <p>من التطبيق: زرار واحد ينزّل الملف ويفتح قائمة المشاركة — واتساب، إيميل، أو أي تطبيق تاني.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 — تطبيق الأندرويد ============ -->
+<section class="slide" data-title="تطبيق الأندرويد">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">تطبيق الأندرويد</span>
+      <h2 class="t anim" style="--i:1">نفس الصورة… <em>من موبايلك</em></h2>
+      <p class="lead anim" style="--i:2">تطبيق بنفس المستخدمين ونفس البيانات: لوحة، أحداث، تقارير، وتصدير Excel — عربي وإنجليزي، فاتح وداكن.</p>
+    </div>
+
+    <div class="g2" style="align-items:center;gap:clamp(16px,3vmin,34px)">
+      <div class="anim" style="--i:3;display:flex;justify-content:center">
+        <div class="phone">
+          <div class="pstatus"><span>9:41</span><span>4G ▮▮▮</span></div>
+          <div class="phead"><b>لوحة المراقبة</b><span>مضغوط ▦</span></div>
+          <div class="pk">
+            <div><small>الكل</small><b>12</b></div>
+            <div class="ok"><small>متصل</small><b>9</b></div>
+            <div class="wn"><small>غير مستقر</small><b>2</b></div>
+            <div class="bad"><small>منقطع</small><b>1</b></div>
+          </div>
+          <div class="psearch">بحث بالاسم أو IP</div>
+          <div class="pc"><div class="pct"><span style="width:5px;height:5px;border-radius:50%;background:#16a34a;padding:0"></span><b>فرع المعادي</b><span>متصل</span></div><div class="pcm"><span><b>12 ms</b>الاستجابة</span><span><b>0%</b>الفقد</span><span><b>0</b>انقطاعات</span></div></div>
+          <div class="pc"><div class="pct"><span style="width:5px;height:5px;border-radius:50%;background:#16a34a;padding:0"></span><b>فرع مدينة نصر</b><span>متصل</span></div><div class="pcm"><span><b>21 ms</b>الاستجابة</span><span><b>0%</b>الفقد</span><span><b>1</b>انقطاعات</span></div></div>
+          <div class="pc un"><div class="pct"><span style="width:5px;height:5px;border-radius:50%;background:#f59e0b;padding:0"></span><b>فرع الإسكندرية</b><span class="un">غير مستقر</span></div><div class="pcm"><span><b>268 ms</b>الاستجابة</span><span><b>24%</b>الفقد</span><span><b>2</b>انقطاعات</span></div></div>
+          <div class="pc dn"><div class="pct"><span style="width:5px;height:5px;border-radius:50%;background:#ef4444;padding:0"></span><b>فرع طنطا</b><span class="dn">منقطع</span></div><div class="pcm"><span><b>—</b>الاستجابة</span><span><b>100%</b>الفقد</span><span><b>4</b>انقطاعات</span></div></div>
+          <div class="pnav">
+            <span class="on"><i>▦</i>اللوحة</span><span><i>🔔</i>الأحداث</span><span><i>▮</i>التقارير</span><span><i>⚙</i>الإعدادات</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:clamp(9px,1.5vmin,15px)">
+        <div class="card anim" style="--i:4"><h3>تحديث تلقائي كل 5 ثواني</h3><p>كل ما تفتح التطبيق بتشوف الحالة الحالية، ولو السيرفر مش متاح بيقولك وبيفضل يحاول.</p></div>
+        <div class="card anim" style="--i:5"><h3>تقارير و Excel من الموبايل</h3><p>اختار الفترة (اليوم / 7 / 30 يوم)، شوف الأرقام، ونزّل ملف Excel وابعته.</p></div>
+        <div class="card anim" style="--i:6"><h3>بيشتغل عن بعد</h3><p>اتصال آمن عبر Tailscale من أي مكان — من غير ما تفتح البورت على الإنترنت.</p></div>
+        <div class="card anim" style="--i:7"><h3>وش قادم</h3><p>إشعارات مباشرة من التطبيق نفسه (دلوقتي التنبيهات على تليجرام).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 — الأمان ============ -->
+<section class="slide" data-title="الأمان والوصول">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">الأمان والوصول</span>
+      <h2 class="t anim" style="--i:1">بيشتغل جوه شبكتك… <em>ومش مكشوف للإنترنت</em></h2>
+      <p class="lead anim" style="--i:2">البرنامج بيتشغّل على سيرفر الشركة، والبورت مقفول على الشبكة الخاصة أو الـ VPN. الدخول بيوزر وباسورد لكل مستخدم.</p>
+    </div>
+
+    <div class="card anim" style="--i:3;padding-block:clamp(16px,2.6vmin,28px)">
+      <div class="flow">
+        <div class="fnode"><b>سيرفر ترابط</b><small>tarabut.local:8080</small></div>
+        <div class="flink"><span>Tailscale — مشفّر</span><i></i><i></i></div>
+        <div class="fnode"><b>الموبايل</b><small>android app</small></div>
+      </div>
+      <div class="flow" style="margin-top:clamp(14px,2.4vmin,24px)">
+        <div class="fnode"><b>اللوحة (ويب)</b><small>browser</small></div>
+        <div class="flink"><span>الشبكة المحلية / VPN</span><i></i><i></i></div>
+        <div class="fnode"><b>سيرفر ترابط</b><small>tarabut.local:8080</small></div>
+      </div>
+    </div>
+
+    <div class="g3 anim" style="--i:4">
+      <div class="card"><h3>حسابات وقفل محاولات</h3><p>كلمات مرور مشفّرة، وقفل 5 دقايق بعد 5 محاولات دخول غلط.</p></div>
+      <div class="card"><h3>حماية الطلبات</h3><p>حماية CSRF لكل عملية تعديل + رؤوس أمان + منع تضمين الصفحة في مواقع تانية.</p></div>
+      <div class="card"><h3>HTTPS اختياري</h3><p>لو عندك شهادة SSL، حطها جنب البرنامج وهيشتغل HTTPS على طول.</p></div>
+    </div>
+    <div class="g3 anim" style="--i:5">
+      <div class="card"><h3>صلاحيات موحّدة</h3><p>كل المستخدمين بنفس الصلاحيات — وكل مستخدم جديد مجبور يغيّر باسورده أول دخول.</p></div>
+      <div class="card"><h3>توكن الموبايل</h3><p>ينتهي بعد 90 يوم من عدم الاستخدام أو بتسجيل الخروج، ومتخزّن مجزّأ بـ SHA-256.</p></div>
+      <div class="card"><h3>احتفاظ بالبيانات</h3><p>سجل الفحوصات والانقطاعات 120 يوم — كفاية لتقارير ربع سنوية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 — أرقام ============ -->
+<section class="slide" data-title="بأرقام">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">بأرقام</span>
+      <h2 class="t anim" style="--i:1">أرقام بتفرق في <em>التشغيل اليومي</em></h2>
+      <p class="lead anim" style="--i:2">كل رقم هنا هو إعداد حقيقي جوه البرنامج وقابل للتعديل من غير ما تلمس الكود.</p>
+    </div>
+
+    <div class="g4">
+      <div class="stat anim" style="--i:3"><b><span data-count="15">0</span><i> ثانية</i></b><span>بين كل فحص لكل فرع</span></div>
+      <div class="stat anim" style="--i:4"><b><span data-count="8">0</span><i> فحوصات</i></b><span>نافذة تقييم عدم الاستقرار</span></div>
+      <div class="stat anim" style="--i:5"><b><span data-count="99">0</span><i>%</i></b><span>حد التوفر للفرع «المستقر»</span></div>
+      <div class="stat anim" style="--i:6"><b><span data-count="120">0</span><i> يوم</i></b><span>سجل محفوظ للتقارير</span></div>
+    </div>
+
+    <div class="g3 anim" style="--i:7">
+      <div class="card" style="text-align:center"><h3 style="justify-content:center">5 ثواني</h3><p>تحديث تطبيق الموبايل</p></div>
+      <div class="card" style="text-align:center"><h3 style="justify-content:center">6 شيتات</h3><p>في تقرير Excel الواحد</p></div>
+      <div class="card" style="text-align:center"><h3 style="justify-content:center">90 يوم</h3><p>صلاحية توكن الموبايل</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 — الختام ============ -->
+<section class="slide" data-title="الخطوة الجاية">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow anim" style="--i:0">الخطوة الجاية</span>
+      <h2 class="t anim" style="--i:1">جاهز تشوفه <em>على شبكتك؟</em></h2>
+      <p class="lead anim" style="--i:2">تركيب على سيرفر الشركة، إعداد الفروع والأجهزة، وتدريب سريع للفريق. أول تقرير أسبوعي هيوريك الصورة كاملة.</p>
+    </div>
+
+    <div class="g2" style="align-items:start">
+      <div class="contact anim" style="--i:3">
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21"/></svg></span>
+          <div><small>المالك والمطوّر</small><b>مدار للحلول التكنولوجية</b></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v7"/><circle cx="8" cy="7" r=".7"/><path d="M12 17.5v-4a2 2 0 0 1 4 0v4"/></svg></span>
+          <div><small>التواصل</small><b>عبر لينكدان</b></div>
+        </div>
+        <a class="btn" href="#" onclick="return false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>
+          ابدأ التجربة
+        </a>
+      </div>
+
+      <div class="card anim" style="--i:4">
+        <h3>إيه اللي بيتسلّم؟</h3>
+        <p style="line-height:2">
+          • البرنامج على سيرفر الشركة + شرح تشغيله<br>
+          • ملفات التطبيق (APK) للموبايل<br>
+          • إعداد الفروع والأجهزة مع فريقك<br>
+          • دعم فني وتعديلات حسب احتياجك
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <span class="tag ok">ويب</span><span class="tag ok">تطبيق أندرويد</span><span class="tag ok">تليجرام</span><span class="tag ok">Excel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright anim" style="--i:5">© 2026 مدار للحلول التكنولوجية — جميع الحقوق محفوظة · ترابط إصدار 1.1</div>
+  </div>
+</section>
+
+</div><!-- /stage -->
+
+<!-- ============ HUD ============ -->
+<div class="prog"><i id="prog"></i></div>
+
+<div class="hudtop">
+  <div class="hudbrand"><span class="mmini">M</span> مدار <span style="opacity:.45">·</span> ترابط</div>
+  <div class="hudtitle" id="hudtitle"></div>
+</div>
+
+<div class="hudbot">
+  <div class="hudleft">
+    <button class="navbtn" id="btnNext" type="button" aria-label="السلايد التالية">
+      <svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="navbtn" id="btnPrev" type="button" aria-label="السلايد السابقة">
+      <svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="hudright">
+    <div class="count" id="count">01 <span style="opacity:.4">/</span> 13</div>
+    <div class="dots" id="dots" role="tablist" aria-label="السلايدات"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- إعدادات ---------------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var N = slides.length;
+  var cur = 0;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var stage = document.getElementById("stage");
+  var dots = document.getElementById("dots");
+  var prog = document.getElementById("prog");
+  var count = document.getElementById("count");
+  var hudtitle = document.getElementById("hudtitle");
+  var btnNext = document.getElementById("btnNext");
+  var btnPrev = document.getElementById("btnPrev");
+
+  var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+
+  /* ---------------- بيانات اللوحة (mock) ---------------- */
+  var BRANCHES = [
+    { n:"فرع المعادي",      ip:"10.10.x.x", st:"UP",       rtt:"12 ms",  loss:"0%",   today:0, dev:"4/4",   since:"منذ 3 ساعات",
+      sp:"M0 21L12 19L24 22L36 17L48 18L60 13L72 15L84 11L96 12L108 9L120 10" },
+    { n:"فرع مدينة نصر",    ip:"10.10.x.x", st:"UP",       rtt:"21 ms",  loss:"0%",   today:1, dev:"3/3",   since:"منذ 18 دقيقة",
+      sp:"M0 23L12 21L24 19L36 22L48 16L60 18L72 14L84 15L96 12L108 13L120 11" },
+    { n:"فرع الإسكندرية",   ip:"10.10.x.x", st:"UNSTABLE", rtt:"268 ms", loss:"24%",  today:2, dev:"2/4",   since:"منذ 40 دقيقة",
+      sp:"M0 20L12 14L24 22L36 10L48 18L60 8L72 20L84 12L96 19L108 9L120 16" },
+    { n:"فرع طنطا",         ip:"10.10.x.x", st:"DOWN",     rtt:"—",      loss:"100%", today:4, dev:"—",     since:"منذ 6 دقائق",
+      sp:"M0 24L12 24L24 24L36 24L48 24L60 24L72 24L84 24L96 24L108 24L120 24" },
+    { n:"فرع المنصورة",     ip:"10.10.x.x", st:"UP",       rtt:"9 ms",   loss:"0%",   today:0, dev:"5/5",   since:"منذ 9 ساعات",
+      sp:"M0 22L12 22L24 20L36 21L48 18L60 19L72 16L84 17L96 14L108 15L120 13" },
+    { n:"فرع 6 أكتوبر",     ip:"10.10.x.x", st:"UP",       rtt:"34 ms",  loss:"0%",   today:0, dev:"3/3",   since:"منذ يوم",
+      sp:"M0 20L12 22L24 18L36 20L48 17L60 19L72 15L84 17L96 13L108 16L120 12" }
+  ];
+  var ST_TXT = { UP:"متصل", UNSTABLE:"غير مستقر", DOWN:"منقطع" };
+  var bgrid = document.getElementById("bgrid");
+  var toastEl = document.getElementById("mocktoast");
+  var kUp = document.querySelector("#kUp b");
+  var kUn = document.querySelector("#kUn b");
+  var kDn = document.querySelector("#kDn b");
+
+  function cardHTML(b, idx){
+    var devCls = b.st === "DOWN" ? "off" : (b.st === "UNSTABLE" ? "bad" : "");
+    return '<div class="bc ' + b.st + '" data-i="' + idx + '" style="--i:' + (idx+3) + '">' +
+      '<div class="bctop"><span class="bcdot"></span>' +
+        '<div class="bcnm"><b>' + b.n + '</b><i>' + b.ip + '</i></div>' +
+        '<span class="bdg ' + b.st + '">' + ST_TXT[b.st] + '</span></div>' +
+      '<svg class="sp" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="' + b.sp + '"/></svg>' +
+      '<div class="bcm">' +
+        '<span><small>الاستجابة</small><b>' + b.rtt + '</b></span>' +
+        '<span><small>الفقد</small><b>' + b.loss + '</b></span>' +
+        '<span><small>انقطاعات اليوم</small><b>' + b.today + '</b></span>' +
+      '</div>' +
+      '<div class="bcf"><span class="devchip ' + devCls + '">الأجهزة ' + b.dev + '</span><span>' + b.since + '</span></div>' +
+    '</div>';
+  }
+
+  function renderBranches(){
+    bgrid.innerHTML = BRANCHES.map(cardHTML).join("");
+    applyKpi(upCount(), unCount(), dnCount());
+  }
+  function upCount(){ return BRANCHES.filter(function(b){return b.st==="UP";}).length; }
+  function unCount(){ return BRANCHES.filter(function(b){return b.st==="UNSTABLE";}).length; }
+  function dnCount(){ return BRANCHES.filter(function(b){return b.st==="DOWN";}).length; }
+
+  function applyKpi(up, un, dn){
+    kUp.textContent = up; kUn.textContent = un; kDn.textContent = dn;
+  }
+
+  /* دورة حياة مصغّرة: فرع طنطا بينقطع ويرجع — شكل لايف */
+  var tanta = BRANCHES[3];
+  var LIVE = [
+    { st:"DOWN",     rtt:"—",      loss:"100%", since:"منذ 6 دقائق",  toast:"🔴 انقطاع: فرع طنطا (10.10.x.x) لا يستجيب",  level:"danger" },
+    { st:"UNSTABLE", rtt:"312 ms", loss:"36%",  since:"منذ 3 دقائق",  toast:"🟠 عدم استقرار: فرع طنطا — فقد 36%",          level:"warn" },
+    { st:"UP",       rtt:"27 ms",  loss:"0%",   since:"منذ دقيقة",    toast:"🟢 عاد الاتصال: فرع طنطا",                   level:"ok" }
+  ];
+  var liveIdx = 0, liveTimer = null;
+
+  function applyLiveFrame(){
+    var f = LIVE[liveIdx % LIVE.length];
+    tanta.st = f.st; tanta.rtt = f.rtt; tanta.loss = f.loss; tanta.since = f.since;
+    tanta.dev = f.st === "DOWN" ? "—" : (f.st === "UNSTABLE" ? "3/4" : "4/4");
+    tanta.today = f.st === "DOWN" ? 4 : 3;
+
+    var el = bgrid.querySelector('[data-i="3"]');
+    if (!el) return;
+    el.className = "bc " + tanta.st;
+    el.querySelector(".bdg").className = "bdg " + tanta.st;
+    el.querySelector(".bdg").textContent = ST_TXT[tanta.st];
+    var bb = el.querySelectorAll(".bcm b");
+    bb[0].textContent = tanta.rtt;
+    bb[1].textContent = tanta.loss;
+    bb[2].textContent = tanta.today;
+    el.querySelector(".devchip").className = "devchip " + (tanta.st === "DOWN" ? "off" : (tanta.st === "UNSTABLE" ? "bad" : ""));
+    el.querySelector(".devchip").textContent = "الأجهزة " + tanta.dev;
+    el.querySelector(".bcf span:last-child").textContent = tanta.since;
+
+    applyKpi(upCount(), unCount(), dnCount());
+
+    toastEl.className = "mocktoast " + f.level;
+    toastEl.textContent = f.toast;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+
+    liveIdx++;
+  }
+  function startLive(){
+    if (liveTimer || reduce) return;
+    liveTimer = setInterval(function(){
+      if (cur === 3 && !document.hidden) applyLiveFrame();
+    }, 3400);
+  }
+  function stopLive(){ if (liveTimer){ clearInterval(liveTimer); liveTimer = null; } }
+
+  /* ---------------- العدّادات ---------------- */
+  function runCounts(slide){
+    var els = slide.querySelectorAll("[data-count]");
+    if (!els.length) return;
+    Array.prototype.forEach.call(els, function(el, i){
+      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+      if (reduce){ el.textContent = target; return; }
+      var t0 = null, D = 900;
+      function step(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / D);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * e);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      setTimeout(function(){ requestAnimationFrame(step); }, 260 + i * 110);
+    });
+  }
+
+  /* ---------------- التنقل ---------------- */
+  function paint(){
+    prog.style.width = ((cur + 1) / N * 100) + "%";
+    count.innerHTML = pad(cur + 1) + ' <span style="opacity:.4">/</span> ' + pad(N);
+    hudtitle.textContent = slides[cur].getAttribute("data-title") || "";
+    var kids = dots.children;
+    for (var i = 0; i < kids.length; i++){
+      kids[i].classList.toggle("on", i === cur);
+      kids[i].setAttribute("aria-selected", i === cur ? "true" : "false");
+    }
+    btnPrev.disabled = cur === 0;
+    btnNext.disabled = cur === N - 1;
+    document.title = (slides[cur].getAttribute("data-title") || "ترابط") + " — ترابط | مدار";
+  }
+
+  var moving = false;
+  function go(n, dir){
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur || moving) return;
+    var out = slides[cur], inn = slides[n];
+    var d = (dir !== undefined) ? dir : (n > cur ? 1 : -1);
+    moving = true;
+
+    out.classList.remove("active");
+    out.classList.add(d > 0 ? "out-l" : "out-r");
+    out.setAttribute("aria-hidden", "true");
+    clearTimeout(out._t);
+    out._t = setTimeout(function(){
+      out.classList.remove("out-l", "out-r");
+      moving = false;
+    }, 660);
+
+    inn.classList.add("active");
+    inn.setAttribute("aria-hidden", "false");
+    inn.scrollTop = 0;
+    cur = n;
+    paint();
+    runCounts(inn);
+    if (n === 3) startLive(); else stopLive();
+
+    try { history.replaceState(null, "", "#/" + (n + 1)); } catch(e){}
+  }
+
+  function next(){ go(cur + 1, 1); }
+  function prev(){ go(cur - 1, -1); }
+
+  btnNext.addEventListener("click", next);
+  btnPrev.addEventListener("click", prev);
+
+  /* النقط */
+  slides.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", "السلايد " + (i + 1) + " — " + (s.getAttribute("data-title") || ""));
+    b.addEventListener("click", function(){ go(i); });
+    dots.appendChild(b);
+  });
+
+  /* ---------------- لوحة المفاتيح ---------------- */
+  document.addEventListener("keydown", function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "ArrowDown" || k === "PageDown" || k === " " || k === "Spacebar" || k === "Enter"){
+      e.preventDefault(); next();
+    } else if (k === "ArrowRight" || k === "ArrowUp" || k === "PageUp" || k === "Backspace"){
+      e.preventDefault(); prev();
+    } else if (k === "Home"){ e.preventDefault(); go(0, -1); }
+    else if (k === "End"){ e.preventDefault(); go(N - 1, 1); }
+    else if (k === "f" || k === "F"){
+      if (!document.fullscreenElement){ if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); }
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+  });
+
+  /* ---------------- اللمس والسحب ---------------- */
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  stage.addEventListener("touchstart", function(e){
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    tt = Date.now(); tracking = true;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", function(e){
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty, dt = Date.now() - tt;
+    if (dt > 900) return;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.35){
+      if (dx < 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  /* عجلة الماوس: بس لو السلايد مش محتاجة سكرول */
+  var wheelLock = false;
+  stage.addEventListener("wheel", function(e){
+    if (wheelLock) return;
+    var s = slides[cur];
+    var canScroll = s.scrollHeight > s.clientHeight + 8;
+    if (canScroll) return;
+    if (Math.abs(e.deltaY) < 24) return;
+    wheelLock = true;
+    if (e.deltaY > 0) next(); else prev();
+    setTimeout(function(){ wheelLock = false; }, 700);
+  }, { passive: true });
+
+  /* ---------------- من الهاش ---------------- */
+  function fromHash(){
+    var m = /^#\/?(\d+)$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+  window.addEventListener("hashchange", function(){
+    var n = fromHash();
+    if (n >= 0 && n !== cur) go(n);
+  });
+
+  /* ---------------- الإقلاع ---------------- */
+  renderBranches();
+  var start = fromHash();
+  if (start < 0 || start >= N) start = 0;
+  slides[start].classList.add("active");
+  slides[start].setAttribute("aria-hidden", "false");
+  slides.forEach(function(s, k){ if (k !== start) s.setAttribute("aria-hidden", "true"); });
+  cur = start;
+  paint();
+  runCounts(slides[start]);
+  if (start === 3) startLive();
+
+  /* أول تفاعل: يفتح الصوت لو احتاج (مش مستخدم هنا) + يخفي تلميح الغلاف */
+  var hint = document.querySelector(".cover-bot .hint");
+  if (hint){
+    setTimeout(function(){ hint.style.transition = "opacity .8s"; hint.style.opacity = ".45"; }, 6500);
+  }
+
+  /* تنظيف */
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) stopLive();
+    else if (cur === 3) startLive();
+  });
+  window.addEventListener("beforeunload", stopLive);
+})();
+</script>
+</body>
+</html>

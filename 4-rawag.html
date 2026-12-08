@@ -1,0 +1,2948 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2928">
+<meta name="description" content="رواج — نظام نقاط بيع لمشاريع صغيرة في مصر. عرض تقديمي.">
+<title>رواج — نظام نقاط بيع لمشاريع صغيرة</title>
+<style>
+/* css/base.css */
+/* ============================================================================
+   Rawag — presentation deck · design system
+   Palette is taken from Rawag's own app.css so the deck and the product match.
+   Only the deck engine chrome + shared primitives live here.
+   Slide-specific styling goes in css/slides-*.css (owned per slide group).
+   ========================================================================== */
+
+:root{
+  /* brand (from app/static/app.css) */
+  --ink:      #0B2928;
+  --ink-2:    #123B3A;
+  --ink-3:    #1B524F;
+  --saffron:  #E9A23B;
+  --saffron-2:#F5C87F;
+  --moss:     #2F7D5B;
+  --brick:    #B8432F;
+  --bone:     #EEF1EE;
+  --sky:      #E5F0EE;
+
+  /* on-dark text */
+  --tx:      #EDF3EF;
+  --tx-soft: #C6D6D0;
+  --tx-mut:  #93ABA3;
+
+  /* surfaces */
+  --card:      rgba(255,255,255,.045);
+  --card-2:    rgba(255,255,255,.075);
+  --stroke:    rgba(255,255,255,.10);
+  --stroke-2:  rgba(233,162,59,.28);
+  --glow:      rgba(233,162,59,.30);
+
+  --font: "Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-xl: 32px;
+
+  --ease: cubic-bezier(.22,.68,0,1);
+  --dur: .62s;
+
+  --pad-x: clamp(18px, 4.4vw, 72px);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  font-family:var(--font);
+  background:var(--ink);
+  color:var(--tx);
+  font-size:16px;
+  line-height:1.55;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ------------------------------------------------------------------ backdrop */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 82% 0%,  #17494a 0%, transparent 55%),
+    radial-gradient(95% 70% at 8% 100%, #123B3A 0%, transparent 58%),
+    linear-gradient(168deg,#0B2928 0%,#0E3331 48%,#0A2322 100%);}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:drift 22s ease-in-out infinite}
+.orb-1{width:46vw;height:46vw;right:-12vw;top:-16vw;background:radial-gradient(circle,rgba(233,162,59,.28),transparent 66%)}
+.orb-2{width:38vw;height:38vw;left:-10vw;bottom:-14vw;background:radial-gradient(circle,rgba(47,125,91,.42),transparent 64%);animation-delay:-7s}
+.orb-3{width:26vw;height:26vw;left:42%;top:58%;background:radial-gradient(circle,rgba(27,82,79,.55),transparent 68%);animation-delay:-13s}
+@keyframes drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(-3%,2%,0) scale(1.06)}
+  66%{transform:translate3d(2.5%,-2.5%,0) scale(.96)}
+}
+.grid-lines{position:absolute;inset:0;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(90% 70% at 50% 40%,#000 20%,transparent 88%);
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 40%,#000 20%,transparent 88%);}
+
+/* ------------------------------------------------------------------ deck */
+.deck{position:fixed;inset:0;z-index:1;overflow:hidden;touch-action:pan-y}
+.slide{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  padding:clamp(58px,8vh,86px) var(--pad-x) clamp(78px,10vh,104px);
+  opacity:0;visibility:hidden;
+  transform:translateX(-26px) scale(.985);
+  transition:opacity .5s var(--ease), transform .58s var(--ease), visibility .5s;
+}
+.slide.is-active{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide.is-before{transform:translateX(26px) scale(.985)}
+/* freeze animations of off-screen slides */
+.slide:not(.is-active){animation-play-state:paused}
+.slide:not(.is-active) *{animation-play-state:paused!important}
+
+.wrap{width:min(1180px,100%);max-height:100%;display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px)}
+.wrap.center{align-items:center;text-align:center}
+
+/* ------------------------------------------------------------------ type */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  /* NOTE: no letter-spacing — Arabic is cursive and tracking breaks the joins */
+  font-size:clamp(11px,1.05vw,13px);font-weight:700;
+  color:var(--saffron);margin:0;
+}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--saffron);opacity:.85}
+.wrap.center .eyebrow::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--saffron);opacity:.85}
+
+.h1{
+  margin:0;font-weight:800;letter-spacing:-.015em;line-height:1.12;
+  font-size:clamp(30px,4.9vw,64px);
+}
+.h2{
+  margin:0;font-weight:800;letter-spacing:-.012em;line-height:1.18;
+  font-size:clamp(24px,3.2vw,42px);
+}
+.h3{margin:0;font-weight:700;font-size:clamp(16px,1.6vw,21px);line-height:1.35}
+.lead{
+  margin:0;color:var(--tx-soft);font-size:clamp(14px,1.42vw,19px);
+  line-height:1.7;max-width:62ch;
+}
+.sm{font-size:clamp(12px,1.1vw,14px)}
+.muted{color:var(--tx-mut)}
+.accent{color:var(--saffron)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* ------------------------------------------------------------------ blocks */
+.card{
+  background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-m);
+  padding:clamp(14px,1.7vw,22px);
+  transition:border-color .3s,background .3s,transform .3s;
+}
+.card.tint{background:linear-gradient(150deg,rgba(233,162,59,.10),rgba(255,255,255,.03));border-color:var(--stroke-2)}
+.card.flat{background:transparent}
+
+.grid{display:grid;gap:clamp(10px,1.4vw,18px)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.rows{display:flex;flex-direction:column;gap:clamp(9px,1.1vw,14px)}
+/* grid/flex children must be allowed to shrink, otherwise a long word can blow
+   the whole slide out horizontally on narrow screens */
+.grid > *,.kpis > *,.rows > *,.row > *{min-width:0}
+
+.row{display:flex;align-items:center;gap:12px}
+.row.wrap{flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.grow{flex:1;min-width:0}
+
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px;border-radius:99px;
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);
+  font-size:clamp(11px,1.05vw,13.5px);font-weight:600;color:var(--tx-soft);white-space:nowrap;
+}
+.pill.on{background:rgba(233,162,59,.14);border-color:var(--stroke-2);color:var(--saffron-2)}
+.pill.ok{background:rgba(47,125,91,.18);border-color:rgba(47,125,91,.42);color:#9CD9BB}
+.pill.bad{background:rgba(184,67,47,.16);border-color:rgba(184,67,47,.4);color:#E7A496}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,20px)}
+.kpi{padding:clamp(12px,1.4vw,18px);border-radius:var(--r-m);background:var(--card);border:1px solid var(--stroke)}
+.kpi b{display:block;font-size:clamp(22px,2.7vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--bone)}
+.kpi span{display:block;margin-top:5px;font-size:clamp(11px,1.05vw,13px);color:var(--tx-mut)}
+
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 0 rgba(47,125,91,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,125,91,0)}100%{box-shadow:0 0 0 0 rgba(47,125,91,0)}}
+
+/* ------------------------------------------------------------------ animations */
+[data-anim]{
+  opacity:0;
+  will-change:opacity,transform;
+  transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition-delay:calc(var(--d,0) * 62ms);
+}
+[data-anim="up"]{transform:translateY(24px)}
+[data-anim="down"]{transform:translateY(-22px)}
+[data-anim="left"]{transform:translateX(34px)}
+[data-anim="right"]{transform:translateX(-34px)}
+[data-anim="zoom"]{transform:scale(.9)}
+[data-anim="fade"]{transform:none}
+[data-anim="blur"]{filter:blur(8px);transform:translateY(12px)}
+[data-anim="line"]{transform:scaleX(0);transform-origin:right;opacity:1}
+.slide.is-active [data-anim]{opacity:1;transform:none;filter:none}
+.slide.is-active [data-anim="line"]{opacity:1;transform:scaleX(1)}
+
+/* ------------------------------------------------------------------ chrome */
+.brandbar{
+  position:fixed;inset-inline-start:var(--pad-x);top:clamp(14px,2.4vh,26px);z-index:6;
+  display:flex;align-items:center;gap:11px;opacity:0;animation:fadein .8s var(--ease) .5s forwards;
+}
+.mark{width:34px;height:34px;color:var(--bone);flex:none}
+.mark svg{width:100%;height:100%;display:block}
+.brand-name{font-weight:800;font-size:15px;letter-spacing:.01em;display:flex;flex-direction:column;line-height:1.15}
+.brand-sub{font-size:10.5px;font-weight:600;color:var(--tx-mut);margin-top:1px}
+
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:7;background:rgba(255,255,255,.07)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--saffron-2));
+  box-shadow:0 0 14px var(--glow);transition:width .55s var(--ease);border-radius:0 2px 2px 0}
+
+.controls{
+  position:fixed;inset-inline-start:var(--pad-x);bottom:clamp(14px,2.6vh,26px);z-index:8;
+  display:flex;align-items:center;gap:9px;
+  opacity:0;animation:fadein .8s var(--ease) .6s forwards;
+}
+.navbtn{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--tx);
+  cursor:pointer;transition:background .22s,border-color .22s,transform .18s;
+  -webkit-user-select:none;user-select:none;
+}
+.navbtn svg{width:21px;height:21px}
+.navbtn:hover{background:rgba(233,162,59,.16);border-color:var(--stroke-2);color:var(--saffron-2)}
+.navbtn:active{transform:scale(.94)}
+.navbtn.ghost{opacity:.62}
+.navbtn:disabled{opacity:.28;cursor:default;transform:none}
+.navbtn:focus-visible,.dot:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+
+.counter{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;
+  font-size:14px;color:var(--tx-mut);padding:0 5px;font-weight:600}
+.counter b{color:var(--bone);font-size:17px}
+
+.dots{
+  position:fixed;inset-inline-end:var(--pad-x);bottom:clamp(20px,3vh,30px);z-index:8;
+  display:flex;align-items:center;gap:8px;
+  opacity:0;animation:fadein .8s var(--ease) .7s forwards;
+}
+.dot{
+  width:8px;height:8px;padding:0;border-radius:99px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.22);transition:all .3s var(--ease);
+}
+.dot:hover{background:rgba(255,255,255,.45)}
+.dot.on{width:26px;background:var(--saffron);box-shadow:0 0 12px var(--glow)}
+
+.hint{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:clamp(18px,3vh,30px);z-index:8;
+  display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;
+  background:rgba(11,41,40,.72);border:1px solid var(--stroke);backdrop-filter:blur(8px);
+  font-size:12.5px;color:var(--tx-mut);white-space:nowrap;
+  transition:opacity .5s,transform .5s;animation:fadein 1s var(--ease) 1.4s both;
+}
+.hint.hide{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
+.hint kbd{
+  font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--tx-soft);
+  background:rgba(255,255,255,.09);border:1px solid var(--stroke);border-radius:6px;
+  padding:2px 7px;line-height:1.5;
+}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.brandbar,.controls,.dots{ /* keep transform-free animation target */ }
+
+/* Deep-link jumps and screenshot QA: no motion, final states only. */
+.deck-instant *, .deck-instant *::before, .deck-instant *::after{
+  transition:none!important;
+}
+.deck-still *, .deck-still *::before, .deck-still *::after{
+  animation:none!important;
+  transition:none!important;
+  animation-delay:0s!important;
+  transition-delay:0s!important;
+}
+.deck-still [data-anim]{opacity:1!important;transform:none!important;filter:none!important}
+/* the chrome fades in with an animation, so still mode must pin it visible too */
+.deck-still .brandbar, .deck-still .controls, .deck-still .dots, .deck-still .hint{
+  opacity:1!important;transform:none!important;
+}
+
+/* ------------------------------------------------------------------ responsive */
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .dots{display:none}
+  .hint{display:none}
+  .slide{padding-top:clamp(54px,7vh,70px)}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .slide{padding-left:14px;padding-right:14px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .brand-sub{display:none}
+  .navbtn{width:50px;height:50px} /* bigger touch targets */
+}
+@media (max-height:520px) and (orientation:landscape){
+  .slide{padding-top:44px;padding-bottom:52px}
+  .brandbar{top:8px}
+  .controls{bottom:8px}
+}
+
+/* touch devices: never show hover-only affordances */
+@media (hover:none){
+  .navbtn:hover{background:rgba(255,255,255,.06);border-color:var(--stroke);color:var(--tx)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-anim]{opacity:1!important;transform:none!important;filter:none!important}
+}
+
+</style>
+<style>
+/* css/slides-core.css */
+/* Slides 1–5 (cover, problem, solution, audiences, daily cycle)  ·  prefix .c- */
+
+/* ------------------------------------------------------------------ 1 · cover */
+.c-cover{gap:clamp(8px,1.5vh,16px);align-items:center}
+.c-mark{width:clamp(58px,7.6vw,84px);height:clamp(58px,7.6vw,84px);color:var(--bone)}
+.c-mark svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 26px rgba(233,162,59,.35))}
+.c-display{
+  font-size:clamp(58px,11.5vw,136px);
+  line-height:.92;letter-spacing:-.035em;font-weight:800;margin:0;
+  background:linear-gradient(178deg,#FFFFFF 6%,#E4EFE9 52%,var(--saffron-2) 128%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 44px rgba(233,162,59,.16));
+}
+.c-lead{max-width:60ch}
+.c-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:2px}
+.c-rule{height:2px;width:min(440px,74%);border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--saffron) 50%,transparent);opacity:.9}
+
+/* ------------------------------------------------------------------ 2 · problem */
+.c-pain{display:flex;gap:13px;align-items:flex-start}
+.c-pain-ico{
+  flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(184,67,47,.13);border:1px solid rgba(184,67,47,.32);color:#E7A496;
+}
+.c-pain-ico svg{width:20px;height:20px}
+.c-pain h3{margin:0 0 3px;font-size:clamp(14px,1.35vw,17px);font-weight:700;color:var(--bone)}
+.c-pain p{margin:0;font-size:clamp(12.5px,1.18vw,14.5px);color:var(--tx-mut);line-height:1.6}
+.c-punch{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(100deg,rgba(233,162,59,.13),rgba(233,162,59,.02));
+  border:1px solid var(--stroke-2);border-radius:var(--r-m);
+  padding:clamp(12px,1.5vw,17px) clamp(14px,1.9vw,22px);
+}
+.c-punch b{color:var(--saffron-2);font-weight:800}
+.c-punch p{margin:0;font-size:clamp(13px,1.3vw,16px);color:var(--tx-soft)}
+
+/* ------------------------------------------------------------------ 3 · solution */
+.c-pillar{display:flex;flex-direction:column;gap:11px;height:100%}
+.c-pillar-ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(47,125,91,.16);border:1px solid rgba(47,125,91,.38);color:#9CD9BB;
+}
+.c-pillar-ico svg{width:23px;height:23px}
+.c-pillar h3{margin:0;font-size:clamp(15px,1.5vw,19px);font-weight:800;color:var(--bone)}
+.c-pillar p{margin:0;font-size:clamp(12.5px,1.18vw,14.5px);color:var(--tx-mut);line-height:1.65}
+.c-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,14px)}
+.c-fact{
+  display:flex;align-items:center;gap:11px;padding:clamp(10px,1.2vw,14px) clamp(12px,1.5vw,16px);
+  border-radius:var(--r-s);background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);
+}
+.c-fact .num{font-size:clamp(17px,2vw,24px);font-weight:800;color:var(--saffron)}
+.c-fact span{font-size:clamp(11.5px,1.1vw,13.5px);color:var(--tx-mut);line-height:1.45}
+
+/* ------------------------------------------------------------------ 4 · audiences */
+.c-act{display:flex;flex-direction:column;gap:10px;height:100%}
+.c-act-top{display:flex;align-items:center;gap:10px}
+.c-act-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(233,162,59,.12);border:1px solid var(--stroke-2);color:var(--saffron)}
+.c-act-ico svg{width:19px;height:19px}
+.c-act h3{margin:0;font-size:clamp(14px,1.4vw,17.5px);font-weight:800;color:var(--bone)}
+.c-act ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.c-act li{display:flex;gap:7px;align-items:flex-start;font-size:clamp(11.5px,1.1vw,13.5px);color:var(--tx-mut);line-height:1.5}
+.c-act li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--saffron);margin-top:7px;opacity:.8}
+.c-note{display:flex;align-items:center;gap:9px;font-size:clamp(11.5px,1.12vw,13.5px);color:var(--tx-mut)}
+.c-note b{color:var(--tx-soft);font-weight:700}
+
+/* ------------------------------------------------------------------ 5 · cycle */
+.c-steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.1vw,16px)}
+.c-steps::before{
+  content:"";position:absolute;top:23px;right:8%;left:8%;height:2px;
+  background:linear-gradient(90deg,rgba(233,162,59,.55),rgba(233,162,59,.12));
+  border-radius:2px;
+}
+.c-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}
+.c-step-n{
+  position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--ink-3),var(--ink-2));
+  border:1.5px solid rgba(233,162,59,.5);color:var(--saffron);
+  font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 5px rgba(11,41,40,.85),0 10px 26px rgba(0,0,0,.32);
+}
+.c-step h3{margin:0;font-size:clamp(12.5px,1.25vw,15.5px);font-weight:800;color:var(--bone);line-height:1.3}
+.c-step p{margin:0;font-size:clamp(11px,1.06vw,13px);color:var(--tx-mut);line-height:1.5;max-width:20ch}
+
+@media (max-width:900px){
+  .c-steps{grid-template-columns:1fr;gap:0}
+  .c-steps::before{top:0;bottom:0;right:23px;left:auto;width:2px;height:auto;
+    background:linear-gradient(180deg,rgba(233,162,59,.5),rgba(233,162,59,.1))}
+  .c-step{flex-direction:row;text-align:right;align-items:flex-start;gap:13px;padding:9px 0}
+  .c-step-n{flex:none;width:42px;height:42px;font-size:15px}
+  .c-step p{max-width:none}
+  .c-facts{grid-template-columns:1fr}
+}
+
+</style>
+<style>
+/* css/slides-pos.css */
+/* ============================================================================
+   Slides 6–9  ·  شاشة البيع · الطاولات · طرق الدفع · الإيصال والطباعة
+   Prefix: .p-  — كل الـ mockups HTML/CSS + SVG inline (تشتغل أوفلاين)
+   ========================================================================== */
+
+/* --------------------------------------------------------------- shared head */
+.p-s,.p-s6,.p-s7,.p-s8,.p-s9{gap:clamp(10px,1.7vh,18px);min-height:0}
+
+.p-top{
+  display:flex;flex:none;align-items:flex-end;justify-content:space-between;
+  gap:clamp(14px,3vw,44px);
+}
+.p-top-txt{min-width:0}
+.p-top .h2{margin-top:6px}
+.p-sub{
+  margin:0;flex:0 1 auto;max-width:32ch;
+  font-size:clamp(11.5px,1.42vh,14.5px);line-height:1.65;color:var(--tx-mut);
+}
+
+.p-body{
+  flex:1 1 auto;min-height:0;
+  display:grid;gap:clamp(12px,1.7vw,24px);align-items:center;
+}
+.p-body-6{grid-template-columns:1.6fr .92fr}
+.p-body-7{grid-template-columns:1.55fr .95fr}
+.p-body-8{grid-template-columns:1.3fr 1fr}
+.p-body-9{grid-template-columns:.72fr 1.55fr}
+
+/* --------------------------------------------------------------- mock plates */
+.p-plate{
+  --su-tx:#12211F;--su-2:#3D514E;--su-mut:#67766F;--su-line:#DCE3E0;--su-line2:#C7D4CF;--su-ink:#123B3A;
+  position:relative;min-width:0;color:var(--su-tx);background:#F2F5F3;
+  border:1px solid rgba(255,255,255,.16);border-radius:clamp(10px,1.5vh,16px);overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.46),0 0 0 1px rgba(0,0,0,.22),0 0 46px rgba(233,162,59,.09);
+  font-size:clamp(9.5px,1.2vh,12.5px);
+}
+
+/* ================================================================= 6 · POS UI */
+.p-ui{
+  height:clamp(320px,66vh,560px);
+  display:flex;flex-direction:column;
+}
+
+.p-ui-bar{
+  flex:none;display:flex;align-items:center;gap:8px;
+  padding:clamp(5px,.85vh,9px) clamp(8px,.9vw,13px);
+  background:linear-gradient(180deg,#123B3A,#0C2C2B);color:#D8E6E3;
+}
+.p-ui-brand{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#fff;min-width:0}
+.p-ui-mark{width:1.75em;height:1.75em;flex:none;display:grid;place-items:center;color:var(--saffron-2)}
+.p-ui-mark svg{width:100%;height:100%;display:block}
+.p-ui-brand em{font-style:normal;font-weight:600;font-size:.82em;color:#8AA39B;white-space:nowrap}
+.p-ui-pill{
+  margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;flex:none;
+  background:rgba(47,125,91,.22);border:1px solid rgba(47,125,91,.45);color:#9CD9BB;
+  border-radius:99px;padding:2px 8px;font-size:.84em;font-weight:700;white-space:nowrap;
+}
+.p-ui-user{display:inline-flex;align-items:baseline;gap:4px;flex:none;font-weight:700;font-size:.88em;color:#C6D6D0}
+.p-ui-user em{font-style:normal;font-weight:600;font-size:.84em;color:#7E958D}
+
+.p-ui-app{
+  flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.55fr .95fr;
+  gap:clamp(6px,.9vh,10px);padding:clamp(6px,.9vh,10px);
+}
+.p-posl{display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);min-height:0;min-width:0}
+
+/* search */
+.p-search{
+  flex:none;display:flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid var(--su-line);border-radius:9px;
+  padding:clamp(5px,.72vh,8px) clamp(7px,.8vw,11px);
+  color:var(--su-mut);font-weight:600;font-size:.98em;
+}
+.p-search-ic{flex:none;display:grid;place-items:center;opacity:.7}
+.p-search-ic svg{width:1.15em;height:1.15em;display:block}
+.p-search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-caret{
+  width:1.2px;height:1.05em;flex:none;margin-inline-start:-2px;
+  background:var(--saffron);animation:p-blink 1.15s steps(1) infinite;
+}
+@keyframes p-blink{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+.p-ring{animation:p-ring 3.4s ease-in-out infinite}
+@keyframes p-ring{
+  0%,100%{box-shadow:0 0 0 2px rgba(233,162,59,.35),0 0 0 6px rgba(233,162,59,.05)}
+  50%{box-shadow:0 0 0 2px rgba(233,162,59,.8),0 0 0 10px rgba(233,162,59,.13)}
+}
+
+/* chips */
+.p-chips{flex:none;display:flex;gap:5px;overflow:hidden}
+.p-chip{
+  flex:none;background:#fff;border:1px solid var(--su-line);border-radius:99px;
+  padding:clamp(3px,.5vh,5px) clamp(8px,.8vw,12px);
+  font-size:.86em;font-weight:700;color:var(--su-mut);white-space:nowrap;
+}
+.p-chip.on{background:var(--su-ink);border-color:var(--su-ink);color:#fff}
+
+/* product grid */
+.p-prods{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);
+  gap:clamp(5px,.75vh,8px);
+}
+.p-prod{
+  display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;overflow:hidden;
+  background:#fff;border:1px solid var(--su-line);border-radius:8px;
+  padding:clamp(5px,.8vh,9px) clamp(6px,.7vw,9px);
+}
+/* scoped to the active slide so tiles re-animate on every visit; `backwards`
+   keeps the natural (visible) style as the end state */
+.slide.is-active .p-prod{animation:p-pop .5s var(--ease) backwards}
+.p-prod b{
+  font-weight:700;font-size:1em;line-height:1.25;color:var(--su-tx);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.p-prod span{display:flex;align-items:baseline;gap:3px;font-weight:800;font-size:1.02em;color:var(--su-ink);font-variant-numeric:tabular-nums}
+.p-prod span i{font-style:normal;font-size:.76em;font-weight:600;color:var(--su-mut)}
+.p-prod.on{
+  border-color:var(--saffron);background:#FFFBEF;
+  box-shadow:0 0 0 2px rgba(233,162,59,.32),0 6px 14px rgba(233,162,59,.14);
+}
+@keyframes p-pop{from{opacity:0;transform:translateY(7px) scale(.965)}to{opacity:1;transform:none}}
+.p-prod:nth-child(1){animation-delay:.02s}
+.p-prod:nth-child(2){animation-delay:.05s}
+.p-prod:nth-child(3){animation-delay:.08s}
+.p-prod:nth-child(4){animation-delay:.11s}
+.p-prod:nth-child(5){animation-delay:.14s}
+.p-prod:nth-child(6){animation-delay:.17s}
+.p-prod:nth-child(7){animation-delay:.20s}
+.p-prod:nth-child(8){animation-delay:.23s}
+.p-prod:nth-child(9){animation-delay:.26s}
+.p-prod:nth-child(10){animation-delay:.29s}
+.p-prod:nth-child(11){animation-delay:.32s}
+.p-prod:nth-child(12){animation-delay:.35s}
+
+/* cart */
+.p-cart{
+  display:flex;flex-direction:column;gap:clamp(5px,.75vh,8px);min-height:0;min-width:0;
+  background:#fff;border:1px solid var(--su-line);border-radius:10px;
+  padding:clamp(6px,.85vh,10px);
+  font-size:1.1em;
+}
+.p-seg{
+  flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:#E2E8E5;border-radius:8px;padding:2px;
+}
+.p-seg span{
+  text-align:center;font-size:.84em;font-weight:700;color:var(--su-mut);
+  padding:clamp(3px,.5vh,5px) 0;border-radius:6px;white-space:nowrap;
+}
+.p-seg span.on{background:#fff;color:var(--su-ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.p-tabrow{
+  flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  font-size:.82em;color:var(--su-mut);font-weight:600;
+  border-bottom:1px dashed var(--su-line);padding-bottom:4px;
+}
+.p-tabname{color:var(--su-2)}
+.p-tabname b{color:var(--su-tx);font-size:1.12em}
+.p-lines{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.p-line{
+  display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;
+  padding:clamp(4px,.7vh,7px) 0;border-bottom:1px dashed var(--su-line);
+}
+.p-l-main{min-width:0}
+.p-l-main b{
+  display:block;font-size:.94em;font-weight:700;color:var(--su-tx);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.p-l-main small{
+  display:block;font-size:.8em;color:var(--su-mut);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.p-qty{
+  display:inline-flex;align-items:center;gap:1px;flex:none;
+  background:#EEF2F0;border-radius:99px;padding:2px;
+  font-weight:800;font-size:.82em;color:var(--su-ink);font-style:normal;
+}
+.p-qty i{
+  font-style:normal;width:1.55em;height:1.55em;display:grid;place-items:center;
+  border-radius:50%;background:#fff;color:var(--su-mut);font-size:.92em;
+  box-shadow:0 1px 2px rgba(0,0,0,.1);
+}
+.p-l-tot{font-size:.94em;font-weight:800;color:var(--su-tx);white-space:nowrap}
+.p-totals{flex:none;display:flex;flex-direction:column;gap:2px}
+.p-trow{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:.82em;font-weight:600;color:var(--su-mut);
+}
+.p-trow b{font-weight:700;color:var(--su-2)}
+.p-final{
+  margin-top:3px;padding-top:4px;border-top:2px solid var(--su-tx);
+  font-size:.86em;font-weight:800;color:var(--su-tx);
+}
+.p-final b{
+  font-size:1.75em;font-weight:800;color:var(--su-tx);letter-spacing:-.02em;line-height:1.15;
+  font-variant-numeric:tabular-nums;
+}
+.p-final b i{font-style:normal;font-size:.46em;font-weight:700;color:var(--su-mut);margin-inline-start:2px}
+.p-cta{
+  flex:none;text-align:center;border-radius:9px;
+  padding:clamp(6px,1vh,10px) 4px;
+  background:linear-gradient(180deg,#F2B04C,#E9A23B);color:#201400;
+  font-weight:800;font-size:1em;letter-spacing:.01em;
+  animation:p-cta 3.6s ease-in-out infinite;
+}
+@keyframes p-cta{
+  0%,100%{box-shadow:0 4px 12px rgba(233,162,59,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+  50%{box-shadow:0 6px 22px rgba(233,162,59,.62),inset 0 1px 0 rgba(255,255,255,.5)}
+}
+.p-clear{flex:none;text-align:center;font-size:.8em;font-weight:600;color:var(--su-mut)}
+
+/* ------------------------------------------------------- 6 · annotation list */
+.p-notes{
+  list-style:none;margin:0;padding:0;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(12px,2.2vh,26px);
+}
+.p-note{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.p-note-n{
+  flex:none;font-size:clamp(10.5px,1.15vw,13px);font-weight:800;
+  color:var(--saffron);letter-spacing:.06em;line-height:1.5;
+}
+.p-note strong{display:block;font-size:clamp(12.5px,1.5vh,15.5px);font-weight:800;color:var(--bone);margin-bottom:3px}
+.p-note span{display:block;font-size:clamp(11px,1.35vh,13px);line-height:1.6;color:var(--tx-mut)}
+
+/* ================================================================= 7 · tables */
+.p-map{
+  display:flex;flex-direction:column;gap:clamp(7px,1.1vh,12px);
+  padding:clamp(9px,1.35vh,15px) clamp(9px,1.1vw,16px);
+  height:auto;
+}
+.p-map-top{flex:none;display:flex;align-items:center;gap:8px;min-width:0}
+.p-map-title{font-weight:800;font-size:1.18em;color:var(--su-tx);white-space:nowrap}
+.p-map-pill{
+  flex:none;background:#DCEFE5;color:#2F7D5B;border:1px solid rgba(47,125,91,.28);
+  border-radius:99px;padding:2px 9px;font-size:.82em;font-weight:700;white-space:nowrap;
+}
+.p-map-hint{margin-inline-start:auto;font-size:.8em;color:var(--su-mut);font-weight:600;white-space:nowrap}
+.p-map-ic{
+  flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--su-line);color:var(--su-mut);
+}
+.p-map-ic svg{width:68%;height:68%;display:block;animation:p-spin 7s linear infinite}
+@keyframes p-spin{to{transform:rotate(360deg)}}
+
+.p-tgrid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:clamp(98px,14.4vh,146px);
+  gap:clamp(6px,.9vh,10px);
+}
+.p-tc{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:2px;
+  min-width:0;overflow:hidden;padding:clamp(6px,.9vh,9px) clamp(6px,.7vw,9px);
+  background:#fff;border:1.5px solid var(--su-line);border-radius:10px;
+}
+.p-tc-h{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.p-tc-n{font-weight:800;font-size:1.06em;line-height:1;color:var(--su-tx)}
+.p-tc-b{
+  font-size:.72em;font-weight:700;color:#8A5A00;background:#FCEFD3;
+  border-radius:99px;padding:1px 6px;white-space:nowrap;
+}
+.p-tc.busy{border-color:rgba(233,162,59,.55);background:#FFFBEF}
+.p-tc.free{background:#FAFBFA;border-style:dashed;border-color:#D6E0DC}
+.p-tc-amt{font-weight:800;font-size:1.34em;line-height:1.05;letter-spacing:-.01em;color:var(--su-ink)}
+.p-tc-meta{
+  font-size:.76em;color:var(--su-mut);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;line-height:1.4;
+}
+.p-tc-empty{font-size:.84em;font-weight:600;color:#8B9A94}
+.p-tc.hot{
+  border-color:var(--saffron);z-index:2;
+  box-shadow:0 0 0 2px rgba(233,162,59,.38),0 12px 26px rgba(233,162,59,.16);
+}
+.p-tc.hot::after{
+  content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  animation:p-beat 2.8s ease-out infinite;
+}
+@keyframes p-beat{
+  0%{box-shadow:inset 0 0 0 0 rgba(233,162,59,.55)}
+  70%{box-shadow:inset 0 0 0 7px rgba(233,162,59,0)}
+  100%{box-shadow:inset 0 0 0 0 rgba(233,162,59,0)}
+}
+
+.p-acts{
+  flex:none;display:flex;flex-wrap:wrap;gap:clamp(4px,.6vh,7px);
+  border-top:1px solid var(--su-line);padding-top:clamp(6px,.9vh,10px);
+}
+.p-act{
+  flex:none;background:#fff;border:1px solid var(--su-line);border-radius:99px;
+  padding:clamp(3px,.5vh,5px) clamp(8px,.75vw,11px);
+  font-size:.82em;font-weight:700;color:var(--su-2);white-space:nowrap;
+}
+.p-act.on{background:var(--su-ink);border-color:var(--su-ink);color:#fff}
+
+/* ------------------------------------------------------- 7/8 · facts column */
+.p-facts{
+  min-width:0;display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(8px,1.4vh,14px);
+}
+.p-fact{
+  display:flex;gap:11px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-m);
+  padding:clamp(9px,1.4vh,14px) clamp(11px,1.2vw,16px);
+}
+.p-fact-ico{
+  flex:none;width:clamp(29px,3.4vh,38px);height:clamp(29px,3.4vh,38px);
+  border-radius:11px;display:grid;place-items:center;
+  background:rgba(233,162,59,.12);border:1px solid var(--stroke-2);color:var(--saffron);
+}
+.p-fact-ico svg{width:56%;height:56%;display:block}
+.p-fact b{display:block;font-size:clamp(12.5px,1.45vh,15px);font-weight:800;color:var(--bone);margin-bottom:2px}
+.p-fact p{margin:0;font-size:clamp(10.8px,1.28vh,12.8px);line-height:1.6;color:var(--tx-mut)}
+
+.p-punch{
+  display:flex;align-items:center;gap:9px;
+  border-radius:var(--r-m);padding:clamp(8px,1.25vh,13px) clamp(11px,1.2vw,15px);
+  background:linear-gradient(100deg,rgba(233,162,59,.14),rgba(233,162,59,.03));
+  border:1px solid var(--stroke-2);
+}
+.p-punch p{margin:0;font-size:clamp(10.8px,1.28vh,12.8px);line-height:1.55;color:var(--tx-soft)}
+.p-punch b{color:var(--saffron-2);font-weight:800}
+
+/* =============================================================== 8 · payments */
+.p-pay{
+  display:flex;flex-direction:column;gap:clamp(7px,1.1vh,12px);
+  padding:clamp(10px,1.5vh,18px) clamp(10px,1.3vw,18px);
+  height:auto;
+}
+.p-pay-top{display:flex;align-items:center;gap:8px}
+.p-pay-top b{font-weight:800;font-size:1.3em;color:var(--su-tx)}
+.p-pay-sub{margin-inline-start:auto;font-size:.82em;font-weight:700;color:var(--su-mut);white-space:nowrap}
+.p-pay-x{
+  flex:none;width:1.75em;height:1.75em;display:grid;place-items:center;border-radius:50%;
+  background:#fff;border:1px solid var(--su-line);color:var(--su-mut);font-size:1.05em;line-height:1;
+}
+.p-pay-total{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  background:#fff;border:1px solid var(--su-line);border-radius:10px;
+  padding:clamp(6px,.95vh,11px) clamp(9px,1vw,13px);
+  font-size:.86em;font-weight:700;color:var(--su-mut);
+}
+.p-pay-total b{font-size:2.4em;font-weight:800;color:var(--su-tx);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.p-pay-total b i{font-style:normal;font-size:.4em;font-weight:700;color:var(--su-mut);margin-inline-start:3px}
+
+.p-pms{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:clamp(5px,.7vh,8px);
+}
+.p-pm{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-height:clamp(52px,7vh,74px);padding:6px 2px;
+  background:#fff;border:2px solid var(--su-line);border-radius:11px;
+  font-size:.85em;font-weight:700;color:var(--su-2);text-align:center;
+}
+.p-pm svg{width:clamp(17px,2.3vh,25px);height:clamp(17px,2.3vh,25px);display:block}
+.p-pm span{white-space:nowrap;line-height:1.2}
+.p-pm.on{
+  border-color:var(--saffron);background:#FFF8EA;
+  box-shadow:0 0 0 3px rgba(233,162,59,.2);
+}
+
+.p-pay-det{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.9vh,10px)}
+.p-panel{
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+  background:#fff;border:1px solid var(--su-line);border-radius:10px;
+  padding:clamp(7px,1vh,11px);
+}
+.p-panel.on{border-color:rgba(233,162,59,.6);background:#FFFDF6;box-shadow:0 0 0 2px rgba(233,162,59,.13)}
+.p-panel.off{background:#FAFBFB;opacity:.85}
+.p-panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:.76em;font-weight:700;color:var(--su-mut)}
+.p-panel-h b{font-size:1.16em;color:var(--su-tx);font-weight:800}
+.p-in{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:#fff;border:1px solid var(--su-line2);border-radius:7px;
+  padding:clamp(4px,.65vh,7px) clamp(6px,.6vw,9px);
+  font-size:1.06em;font-weight:800;color:var(--su-tx);
+}
+.p-in.ph{font-size:.86em;font-weight:600;color:#A6B3AE}
+.p-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.p-quick span{
+  text-align:center;border:1px solid var(--su-line);background:#F7F9F8;border-radius:7px;
+  padding:3px 0;font-size:.8em;font-weight:700;color:var(--su-2);
+}
+.p-quick span.on{background:#FFF3DC;border-color:rgba(233,162,59,.6);color:#8A5A00}
+.p-panel-note{font-size:.72em;line-height:1.5;color:var(--su-mut);font-weight:600}
+.p-change{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;
+  border-top:1px dashed var(--su-line);padding-top:5px;
+  font-size:.76em;font-weight:700;color:var(--su-mut);
+}
+.p-change b{font-size:1.42em;font-weight:800;color:var(--moss);letter-spacing:-.01em}
+
+.p-pay-foot{display:flex;gap:clamp(6px,1vw,10px)}
+.p-cancel{
+  flex:0 0 auto;display:grid;place-items:center;
+  padding:0 clamp(12px,1.4vw,18px);min-height:clamp(31px,4vh,42px);
+  background:#fff;border:1px solid var(--su-line);border-radius:9px;
+  font-size:.88em;font-weight:700;color:var(--su-mut);
+}
+.p-go{
+  flex:1;display:grid;place-items:center;min-height:clamp(31px,4vh,42px);
+  background:linear-gradient(180deg,#F2B04C,#E9A23B);border-radius:9px;
+  font-size:1em;font-weight:800;color:#201400;
+  box-shadow:0 6px 16px rgba(233,162,59,.32);
+}
+
+/* ================================================================ 9 · receipt */
+.p-rcpt-wrap{
+  justify-self:center;display:flex;flex-direction:column;align-items:center;
+  gap:clamp(8px,1.4vh,14px);min-width:0;
+}
+.p-rcpt{
+  position:relative;width:clamp(202px,17.5vw,254px);
+  background:#fff;color:#141414;border-radius:2px;
+  padding:clamp(9px,1.4vh,15px) clamp(8px,.95vw,12px) clamp(11px,1.6vh,17px);
+  font-size:clamp(8.8px,1.1vh,10.8px);line-height:1.5;font-weight:500;
+  transform:rotate(-2.2deg);
+  box-shadow:0 30px 56px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.06);
+}
+.p-r-mark{
+  display:block;width:clamp(19px,2.5vh,25px);height:clamp(19px,2.5vh,25px);
+  margin:0 auto 3px;color:#123B3A;
+}
+.p-r-mark svg{width:100%;height:100%;display:block}
+.p-r-name{margin:0;text-align:center;font-size:1.62em;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.p-r-slogan{margin:1px 0 0;text-align:center;font-size:.9em;color:#4A4A4A}
+.p-r-info{margin:2px 0 0;text-align:center;font-size:.84em;line-height:1.45;color:#5A5A5A}
+.p-r-hr{border:0;border-top:1px dashed #9A9A9A;margin:4px 0}
+.p-r-items{display:flex;flex-direction:column;gap:1px}
+.p-r-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:.96em}
+.p-r-row b{font-weight:800}
+.p-r-item{display:flex;justify-content:space-between;gap:6px;font-size:.96em}
+.p-r-item small{display:block;font-size:.84em;color:#5E5E5E}
+.p-r-item b{font-weight:700;white-space:nowrap}
+.p-r-total{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  font-size:1.3em;font-weight:800;padding-top:1px;
+}
+.p-r-total b{font-weight:800;font-variant-numeric:tabular-nums}
+.p-r-total i{font-style:normal;font-size:.6em;font-weight:700;color:#4A4A4A}
+.p-r-foot{margin:1px 0 0;text-align:center;font-size:.98em;font-weight:800;letter-spacing:.01em}
+.p-r-brand{margin:2px 0 0;text-align:center;font-size:.74em;letter-spacing:.2em;color:#8C8C8C;direction:ltr}
+.p-r-tear{
+  position:absolute;left:0;right:0;bottom:-6px;height:7px;
+  background:radial-gradient(circle at 4px 0,#fff 3.6px,transparent 4.1px) 0 0/8px 7px repeat-x;
+}
+.p-rcpt-cap{
+  font-size:clamp(9.5px,1.15vh,11.5px);font-weight:700;letter-spacing:.04em;
+  color:var(--tx-mut);white-space:nowrap;
+}
+
+.p-routes{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.3vh,14px)}
+.p-route{
+  display:flex;align-items:center;gap:clamp(9px,1.1vw,14px);
+  background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-m);
+  padding:clamp(9px,1.3vh,14px) clamp(11px,1.2vw,16px);
+}
+.p-route-ico{
+  flex:none;width:clamp(31px,3.7vh,41px);height:clamp(31px,3.7vh,41px);
+  border-radius:11px;display:grid;place-items:center;
+  background:rgba(233,162,59,.12);border:1px solid var(--stroke-2);color:var(--saffron);
+}
+.p-route-ico svg{width:54%;height:54%;display:block}
+.p-route-b{flex:1;min-width:0}
+.p-route-b b{display:block;font-size:clamp(12.5px,1.5vh,15px);font-weight:800;color:var(--bone)}
+.p-route-b span{display:block;margin-top:1px;font-size:clamp(10.8px,1.28vh,12.8px);line-height:1.55;color:var(--tx-mut)}
+.p-route-tag{
+  flex:none;align-self:center;
+  background:rgba(233,162,59,.12);border:1px solid var(--stroke-2);color:var(--saffron-2);
+  border-radius:99px;padding:3px 9px;font-size:clamp(9.5px,1.15vh,11.5px);font-weight:800;white-space:nowrap;
+}
+.p-arabic{
+  display:flex;align-items:flex-start;gap:clamp(9px,1.1vw,14px);
+  border-radius:var(--r-m);padding:clamp(9px,1.3vh,14px) clamp(11px,1.2vw,16px);
+  background:linear-gradient(100deg,rgba(47,125,91,.16),rgba(47,125,91,.03));
+  border:1px solid rgba(47,125,91,.38);
+}
+.p-arabic .p-route-ico{background:rgba(47,125,91,.16);border-color:rgba(47,125,91,.4);color:#9CD9BB}
+.p-arabic p{margin:0;font-size:clamp(10.8px,1.28vh,12.8px);line-height:1.6;color:var(--tx-soft)}
+.p-arabic b{color:#9CD9BB;font-weight:800}
+
+/* ================================================================= responsive */
+@media (max-width:1100px){
+  .p-body-6{grid-template-columns:1.55fr 1fr}
+  .p-body-7{grid-template-columns:1.5fr 1fr}
+  .p-body-8{grid-template-columns:1.22fr 1fr}
+  .p-body-9{grid-template-columns:.78fr 1.45fr}
+  .p-panel-h{font-size:.7em}
+  .p-panel-note{display:none}
+}
+
+/* tablet / portrait — stack the mockup above the notes */
+@media (max-width:900px){
+  .p-top{flex-direction:column;align-items:flex-start;gap:6px}
+  .p-sub{flex:none;max-width:56ch}
+  .p-body-6,.p-body-7,.p-body-8,.p-body-9{
+    grid-template-columns:1fr;align-items:center;gap:14px;
+  }
+  .p-ui{height:clamp(300px,52vh,470px)}
+  .p-map{max-width:620px;justify-self:center;width:100%}
+  .p-pay{max-width:540px;justify-self:center;width:100%}
+  .p-notes{flex-direction:row;gap:14px;align-items:flex-start}
+  .p-note{flex:1 1 0}
+  .p-note + .p-note{border-inline-start:1px solid rgba(255,255,255,.08);padding-inline-start:14px}
+  .p-facts{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+  .p-fact{flex:1 1 200px}
+  .p-punch{flex:1 1 100%}
+  .p-rcpt-wrap{order:-1}
+  .p-routes{max-width:620px;justify-self:center;width:100%}
+  .p-tgrid{grid-auto-rows:clamp(78px,10vh,108px)}
+}
+
+@media (max-width:640px){
+  .p-s{gap:12px}
+  .p-sub{font-size:11.5px;line-height:1.6}
+  .p-plate{font-size:9.6px;border-radius:12px}
+
+  /* slide 6 — single column app, product grid dropped */
+  .p-ui{height:clamp(292px,54vh,428px)}
+  .p-ui-app{grid-template-columns:1fr}
+  .p-prods{display:none}
+  .p-posl{flex:none}
+  .p-search{font-size:.92em}
+  .p-line:nth-child(3){display:none}
+  .p-clear{display:none}
+  .p-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .p-note{display:block}
+  .p-note-n{display:block;margin-bottom:2px}
+  .p-note strong{font-size:10.8px;line-height:1.3}
+  .p-note span{font-size:10px;line-height:1.45}
+  .p-note + .p-note{border:0;padding-inline-start:0}
+
+  /* slide 7 — compact map, all 8 tables, 2 columns */
+  .p-map{padding:9px 9px 10px;gap:8px}
+  .p-tgrid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(48px,6.4vh,62px)}
+  .p-tc{padding:5px 7px;border-width:1px}
+  .p-tc-b{display:none}
+  .p-tc-amt{font-size:1.06em}
+  .p-tc-meta{font-size:.66em}
+  .p-tc-empty{font-size:.74em}
+  .p-act{font-size:.76em;padding:3px 7px}
+  .p-facts{gap:8px}
+  .p-fact{flex:1 1 100%;padding:8px 10px;gap:9px}
+  .p-fact-ico{width:26px;height:26px;border-radius:9px}
+  .p-fact b{font-size:11.5px;margin-bottom:0}
+  .p-fact p{display:none}
+
+  /* slide 8 — one detail panel */
+  .p-pay{padding:11px}
+  .p-panel.off{display:none}
+  .p-pay-det{grid-template-columns:1fr}
+  .p-pm{min-height:52px;font-size:.8em}
+  .p-pm svg{width:17px;height:17px}
+
+  /* slide 9 — shorter receipt, condensed routes */
+  .p-rcpt{width:202px;font-size:8px}
+  .p-r-info{display:none}
+  .p-r-mark{width:18px;height:18px}
+  .p-route{padding:8px 10px;gap:9px}
+  .p-route-ico{width:27px;height:27px;border-radius:9px}
+  .p-route-b b{font-size:11.5px}
+  .p-route-b span{font-size:10px;line-height:1.5}
+  .p-route-tag{display:none}
+  .p-arabic{padding:8px 10px}
+  .p-arabic p{font-size:10px;line-height:1.55}
+  .p-routes{gap:8px}
+}
+
+</style>
+<style>
+/* css/slides-ops.css */
+/* ============================================================================
+   Slides 10–14 · roles · inventory · reports · email · trust
+   Owned by the OPS slide group. Every custom class name is prefixed  .o-
+   Depends only on css/base.css tokens + primitives.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ shared */
+.o-head{display:flex;flex-direction:column;gap:5px}
+
+.o-lead{
+  margin:0;color:var(--tx-soft);
+  font-size:clamp(13px,1.4vw,18px);line-height:1.65;max-width:56ch;
+}
+
+/* small icon box */
+.o-ibx{
+  flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--tx-soft);
+}
+.o-ibx>svg{width:16px;height:16px;display:block}
+.o-ibx.o-saff{background:rgba(233,162,59,.13);border-color:var(--stroke-2);color:var(--saffron)}
+.o-ibx.o-moss{background:rgba(47,125,91,.16);border-color:rgba(47,125,91,.42);color:#9CD9BB}
+.o-ibx.o-brick{background:rgba(184,67,47,.15);border-color:rgba(184,67,47,.38);color:#E7A496}
+
+.o-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--saffron);flex:none}
+.o-dot--2{background:var(--saffron-2)}
+.o-dot--mut{background:var(--tx-mut)}
+.o-dot--moss{background:var(--moss)}
+
+.o-foot{
+  display:flex;align-items:center;gap:9px;
+  font-size:clamp(10.5px,1.08vw,13px);color:var(--tx-mut);line-height:1.5;
+}
+.o-foot b{color:var(--tx-soft);font-weight:700}
+.o-foot .pill{flex:none}
+
+.o-note{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  font-size:clamp(10px,1vw,12.5px);color:var(--tx-mut);line-height:1.5;
+}
+
+/* animated row entry (restarts on every visit because the rule only exists
+   while the slide is active) */
+@keyframes o-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes o-travel{
+  0%{right:15%;opacity:0}
+  9%{opacity:1}
+  88%{opacity:1}
+  100%{right:85%;opacity:0}
+}
+@keyframes o-glow{
+  0%,100%{box-shadow:0 0 0 0 rgba(184,67,47,0)}
+  50%{box-shadow:0 0 0 3px rgba(184,67,47,.16)}
+}
+
+/* ==========================================================================
+   10 · roles — الأدوار والصلاحيات
+   ========================================================================== */
+.o-roles{gap:clamp(8px,1.35vh,15px);min-height:0}
+
+/* who: the 5 roles as a quick hierarchy strip ------------------------------ */
+.o-rolebar{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,.85vw,11px)}
+.o-role{
+  display:flex;flex-direction:column;gap:3px;min-width:0;position:relative;overflow:hidden;
+  padding:clamp(6px,1vh,11px) clamp(8px,.85vw,13px);
+  border-radius:var(--r-s);background:var(--card);border:1px solid var(--stroke);
+}
+.o-role::after{
+  content:"";position:absolute;inset-block-start:0;inset-inline:0;height:2px;
+  background:var(--tx-mut);opacity:.3;
+}
+.o-role--a::after{background:var(--saffron);opacity:1}
+.o-role--m::after{background:var(--saffron-2);opacity:.8}
+.o-role--acc::after{background:var(--moss);opacity:.9}
+.o-role-nm{
+  display:flex;align-items:center;gap:6px;min-width:0;
+  font-weight:800;font-size:clamp(11px,1.12vw,14px);color:var(--bone);line-height:1.25;
+  white-space:nowrap;
+}
+.o-role-tag{
+  font-size:clamp(9px,.9vw,11.5px);color:var(--tx-mut);line-height:1.3;white-space:nowrap;
+}
+.o-role-tag.on{color:var(--saffron-2)}
+.o-role-tag.ok{color:#9CD9BB}
+
+/* the three permission tiers ---------------------------------------------- */
+.o-tiers{display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);min-height:0}
+.o-tier{
+  display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);
+  padding:clamp(7px,1.05vh,12px) clamp(9px,.95vw,15px);
+  border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);
+}
+.o-tier--free{
+  border-color:rgba(47,125,91,.34);
+  background:linear-gradient(100deg,rgba(47,125,91,.11),rgba(255,255,255,.028));
+}
+.o-tier--lock{
+  border-color:rgba(233,162,59,.34);
+  background:linear-gradient(100deg,rgba(233,162,59,.10),rgba(255,255,255,.028));
+}
+.o-tier--admin{
+  border-color:rgba(184,67,47,.34);
+  background:linear-gradient(100deg,rgba(184,67,47,.11),rgba(255,255,255,.028));
+}
+.o-tier-h{display:flex;align-items:center;gap:8px;min-width:0}
+.o-tier-h .o-ibx{width:24px;height:24px;border-radius:7px}
+.o-tier-h .o-ibx>svg{width:13px;height:13px}
+.o-tier-t{
+  flex:none;font-size:clamp(11.5px,1.18vw,15px);font-weight:800;color:var(--bone);
+  white-space:nowrap;line-height:1.2;
+}
+.o-tier-d{
+  min-width:0;font-size:clamp(9.5px,.98vw,12.5px);color:var(--tx-mut);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.o-tier-who{
+  flex:none;margin-inline-start:auto;white-space:nowrap;
+  font-size:clamp(9px,.9vw,11.5px);font-weight:700;color:var(--tx-soft);
+  background:rgba(255,255,255,.07);border:1px solid var(--stroke);
+  border-radius:99px;padding:3px 9px;
+}
+
+/* permission chips */
+.o-chips{display:flex;flex-wrap:wrap;gap:clamp(4px,.55vw,8px)}
+.o-chip{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:clamp(2px,.42vh,5px) clamp(6px,.65vw,11px);
+  border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);
+  font-size:clamp(9.5px,.96vw,12.5px);font-weight:600;color:var(--tx-soft);line-height:1.5;
+}
+.o-chip>svg{width:11px;height:11px;flex:none;opacity:.8}
+.o-chip--lock{background:rgba(233,162,59,.07);border-color:rgba(233,162,59,.22);color:#EFD9B4}
+.o-chip--adm{background:rgba(184,67,47,.08);border-color:rgba(184,67,47,.24);color:#EFC9C0}
+
+/* checkbox glyph inside a chip */
+.o-cbx{
+  position:relative;flex:none;width:12px;height:12px;border-radius:3.5px;
+  border:1.5px solid rgba(255,255,255,.26);background:transparent;
+}
+.o-cbx.o-on{background:var(--moss);border-color:var(--moss)}
+.o-cbx.o-on::after{
+  content:"";position:absolute;left:3px;top:1px;width:3px;height:6px;
+  border:solid #07211D;border-width:0 1.6px 1.6px 0;transform:rotate(43deg);
+}
+
+/* accountant special case -------------------------------------------------- */
+.o-acc{
+  display:flex;align-items:center;gap:clamp(7px,.9vw,13px);flex-wrap:wrap;
+  padding:clamp(7px,1.05vh,12px) clamp(10px,1vw,16px);
+  border-radius:var(--r-m);border:1px dashed rgba(47,125,91,.44);
+  background:rgba(47,125,91,.07);
+}
+.o-acc-h{display:flex;align-items:center;gap:8px;flex:none}
+.o-acc-h b{font-size:clamp(11.5px,1.18vw,15px);color:var(--bone);font-weight:800;white-space:nowrap}
+.o-acc-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+
+/* ==========================================================================
+   11 · inventory — المخزون والوصفات
+   ========================================================================== */
+.o-inv{gap:clamp(8px,1.3vh,14px);min-height:0}
+
+/* product → recipe → ingredient */
+.o-flow{
+  display:grid;align-items:stretch;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr);
+  gap:clamp(3px,.6vw,8px);
+}
+.o-node{
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+  padding:clamp(6px,1vh,11px) clamp(8px,.85vw,13px);
+  border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);
+}
+.o-node--prod{
+  border-color:var(--stroke-2);
+  background:linear-gradient(150deg,rgba(233,162,59,.11),rgba(255,255,255,.03));
+}
+.o-node--rec{
+  border-color:rgba(47,125,91,.32);
+  background:linear-gradient(150deg,rgba(47,125,91,.10),rgba(255,255,255,.025));
+}
+.o-node-h{
+  display:flex;align-items:center;gap:6px;
+  font-weight:800;font-size:clamp(11px,1.12vw,14px);color:var(--bone);white-space:nowrap;
+}
+.o-node-h .o-ibx{width:22px;height:22px;border-radius:6px}
+.o-node-h .o-ibx>svg{width:12px;height:12px}
+.o-node-b{font-size:clamp(9.5px,.95vw,12.5px);color:var(--tx-mut);line-height:1.5}
+.o-node-b b{color:var(--tx);font-weight:700}
+.o-rec{display:flex;flex-direction:column;gap:2px;min-width:0}
+.o-rec-r{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:clamp(9.5px,.95vw,12.5px);color:var(--tx-soft);line-height:1.55;
+  white-space:nowrap;
+}
+.o-rec-r em{
+  font-style:normal;color:var(--saffron-2);
+  font-variant-numeric:tabular-nums;flex:none;
+}
+.o-arw{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:rgba(233,162,59,.72);min-width:0;
+}
+.o-arw>svg{width:clamp(18px,2.2vw,34px);height:12px;display:block}
+
+/* outcomes of a movement */
+.o-branches{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.8vw,11px)}
+.o-branch{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+  padding:clamp(5px,.85vh,9px) clamp(7px,.8vw,12px);
+  border-radius:var(--r-s);border:1px solid var(--stroke);border-top:2px solid var(--stroke);
+  background:rgba(255,255,255,.032);
+}
+.o-branch-h{
+  display:flex;align-items:center;gap:6px;
+  font-weight:800;font-size:clamp(10.5px,1.08vw,13.5px);color:var(--bone);line-height:1.3;
+}
+.o-branch-h>svg{width:12px;height:12px;flex:none}
+.o-branch-p{font-size:clamp(9px,.9vw,11.5px);color:var(--tx-mut);line-height:1.45}
+.o-branch--sell{border-top-color:var(--saffron)}
+.o-branch--sell .o-branch-h{color:var(--saffron-2)}
+.o-branch--sell .o-branch-h>svg{color:var(--saffron)}
+.o-branch--void{border-top-color:var(--moss)}
+.o-branch--void .o-branch-h{color:#9CD9BB}
+.o-branch--void .o-branch-h>svg{color:#9CD9BB}
+.o-branch--waste{border-top-color:var(--brick)}
+.o-branch--waste .o-branch-h{color:#E7A496}
+.o-branch--waste .o-branch-h>svg{color:#E7A496}
+.o-branch--count{border-top-color:rgba(255,255,255,.3)}
+.o-branch--count .o-branch-h>svg{color:var(--tx-soft)}
+
+/* stock / consumption table */
+.o-stock{border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);overflow:hidden}
+.o-stock-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:clamp(4px,.7vh,8px) clamp(9px,.9vw,14px);
+  border-bottom:1px solid var(--stroke);font-size:clamp(9.5px,.92vw,12px);color:var(--tx-mut);
+}
+.o-stock-h b{color:var(--bone);font-weight:800;font-size:clamp(10.5px,1.05vw,13px)}
+.o-tbl{width:100%;border-collapse:collapse;font-size:clamp(9.5px,.95vw,12.5px)}
+.o-tbl th{
+  padding:clamp(3px,.55vh,6px) clamp(5px,.65vw,11px);
+  font-size:clamp(8.5px,.85vw,11px);font-weight:700;color:var(--tx-mut);
+  text-align:start;white-space:nowrap;
+  border-bottom:1px solid var(--stroke);background:rgba(255,255,255,.028);
+}
+.o-tbl td{
+  padding:clamp(3px,.55vh,6px) clamp(5px,.65vw,11px);
+  color:var(--tx-soft);border-bottom:1px solid rgba(255,255,255,.055);white-space:nowrap;
+}
+.o-tbl tr:last-child td{border-bottom:0}
+.o-tbl .num{color:var(--bone);font-variant-numeric:tabular-nums}
+.o-tbl .o-pos{color:#9CD9BB}
+.o-tbl .o-neg{color:#F0A695;font-weight:800}
+.o-tbl tr.o-negrow td{background:rgba(184,67,47,.10)}
+.o-tbl tr.o-negrow .num{color:#F0A695;font-weight:800}
+.o-u{font-size:.82em;color:var(--tx-mut);margin-inline-start:4px;font-weight:600}
+
+/* ==========================================================================
+   12 · reports — التقارير والدرج
+   ========================================================================== */
+.o-rep{gap:clamp(8px,1.3vh,14px);min-height:0}
+.o-rep-grid{
+  display:grid;align-items:stretch;min-height:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  gap:clamp(10px,1.5vw,24px);
+}
+
+/* (a) the A4 report sheet ------------------------------------------------ */
+.o-report{display:flex;flex-direction:column;gap:clamp(6px,.9vh,10px);min-width:0;min-height:0}
+.o-paper{
+  flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);
+  background:var(--bone);color:var(--ink);border-radius:var(--r-s);
+  padding:clamp(8px,1.1vw,15px) clamp(9px,1.15vw,17px);
+  box-shadow:0 26px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);
+  position:relative;overflow:hidden;
+}
+.o-paper::before{
+  content:"";position:absolute;inset-block-start:0;inset-inline:0;height:3px;
+  background:linear-gradient(90deg,var(--saffron),var(--moss));
+  opacity:.85;
+}
+.o-paper::after{
+  content:"";position:absolute;inset:6px;border-radius:4px;pointer-events:none;
+  border:1px solid rgba(11,41,40,.07);
+}
+.o-paper-top{
+  display:flex;align-items:flex-start;gap:8px;
+  padding-bottom:clamp(4px,.6vh,7px);border-bottom:1.5px solid rgba(11,41,40,.16);
+}
+.o-paper-mark{flex:none;width:19px;height:19px;color:var(--ink-2)}
+.o-paper-mark>svg{width:100%;height:100%;display:block}
+.o-paper-t{
+  font-size:clamp(9.5px,1vw,13px);font-weight:800;color:var(--ink);line-height:1.2;
+}
+.o-paper-s{
+  margin-inline-start:auto;text-align:end;line-height:1.35;
+  font-size:clamp(7.4px,.76vw,9.5px);color:#4B6663;white-space:nowrap;
+}
+.o-pkpis{display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,.6vw,7px)}
+.o-pkpi{
+  min-width:0;padding:clamp(3px,.5vh,6px) clamp(5px,.6vw,9px);
+  border-radius:5px;background:rgba(11,41,40,.05);border:1px solid rgba(11,41,40,.10);
+}
+.o-pkpi span{display:block;font-size:clamp(7.2px,.74vw,9.5px);color:#4B6663;line-height:1.3;white-space:nowrap}
+.o-pkpi b{
+  display:block;font-size:clamp(9.5px,.98vw,13px);font-weight:800;color:var(--ink);
+  font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-.01em;
+}
+.o-pkpi--neg b{color:var(--brick)}
+.o-ptbl{width:100%;border-collapse:collapse;font-size:clamp(7.4px,.76vw,9.8px);color:var(--ink)}
+.o-ptbl th{
+  padding:3px 5px;text-align:start;white-space:nowrap;font-weight:700;
+  font-size:clamp(7px,.72vw,9px);color:#4B6663;
+  border-bottom:1px solid rgba(11,41,40,.16);
+}
+.o-ptbl td{
+  padding:3px 5px;white-space:nowrap;
+  border-bottom:1px solid rgba(11,41,40,.07);
+}
+.o-ptbl tr:last-child td{border-bottom:0}
+.o-ptbl .num{font-variant-numeric:tabular-nums}
+.o-ptbl .o-void{color:var(--brick);font-weight:700}
+.o-paper-f{
+  margin-top:auto;padding-top:4px;border-top:1px dashed rgba(11,41,40,.16);
+  font-size:clamp(7px,.72vw,9px);color:#4B6663;line-height:1.45;
+}
+.o-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.o-btn{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:clamp(4px,.75vh,8px) clamp(8px,.9vw,14px);
+  border-radius:9px;border:1px solid var(--stroke);background:rgba(255,255,255,.05);
+  font-size:clamp(9.5px,.96vw,12.5px);font-weight:700;color:var(--tx-soft);
+}
+.o-btn>svg{width:13px;height:13px;flex:none;opacity:.85}
+.o-btn--solid{
+  background:linear-gradient(160deg,var(--saffron),var(--saffron-2));
+  border-color:transparent;color:#3B2504;
+  box-shadow:0 8px 22px rgba(233,162,59,.26);
+}
+.o-btn--solid>svg{opacity:1}
+
+/* (b) the drawer equation ------------------------------------------------ */
+.o-drawer{display:flex;flex-direction:column;gap:clamp(6px,.9vh,10px);min-width:0}
+.o-eq{
+  display:flex;flex-direction:column;
+  padding:clamp(7px,1vh,12px) clamp(9px,.95vw,15px);
+  border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);
+}
+.o-eq-row,.o-eq-total{
+  display:grid;grid-template-columns:14px minmax(0,1fr) auto;
+  align-items:baseline;gap:7px;
+}
+.o-eq-row{
+  padding:clamp(1px,.55vh,5px) 0;
+  font-size:clamp(10.5px,1.06vw,13.5px);color:var(--tx-soft);
+}
+.o-eq-op{text-align:center;font-weight:800;color:var(--tx-mut);font-size:1.05em}
+.o-eq-op.o-plus{color:#9CD9BB}
+.o-eq-op.o-minus{color:#E7A496}
+.o-eq-l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-eq-v{
+  min-width:5.4ch;text-align:right;
+  font-weight:700;color:var(--bone);font-variant-numeric:tabular-nums;
+}
+.o-eq-total{
+  margin-top:4px;padding-top:clamp(4px,.6vh,7px);
+  border-top:1.5px solid var(--stroke-2);
+  font-size:clamp(11.5px,1.18vw,15px);font-weight:800;color:var(--saffron-2);
+}
+.o-eq-total .o-eq-op{color:var(--saffron)}
+.o-eq-total .o-eq-v{color:var(--saffron);font-size:clamp(12.5px,1.32vw,17px)}
+/* The visible end state must be the CSS default, not an animation fill state.
+   With `both`, these rows would stay invisible forever if the animation never
+   runs (observed in a headless capture). `backwards` replays the entrance and
+   then falls back to the element's natural — visible — style. */
+.slide.is-active .o-eq-row,
+.slide.is-active .o-eq-total,
+.slide.is-active .o-eq-box{
+  animation:o-in .5s var(--ease) backwards;
+  animation-delay:calc(var(--i,0) * 70ms + 120ms);
+}
+.o-eq-out{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vw,11px)}
+.o-eq-box{
+  display:flex;flex-direction:column;gap:1px;min-width:0;
+  padding:clamp(5px,.8vh,9px) clamp(8px,.85vw,13px);
+  border-radius:var(--r-s);border:1px solid var(--stroke);background:rgba(255,255,255,.04);
+}
+.o-eq-box span{font-size:clamp(9px,.9vw,11.5px);color:var(--tx-mut);white-space:nowrap}
+.o-eq-box b{
+  font-size:clamp(13px,1.5vw,20px);font-weight:800;color:var(--bone);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.o-eq-box--diff{border-color:rgba(184,67,47,.42);background:rgba(184,67,47,.10)}
+.o-eq-box--diff b{color:#F0A695}
+.slide.is-active .o-eq-box--diff{animation:o-in .5s var(--ease) backwards,o-glow 2.8s ease-in-out 1.2s infinite;
+  animation-delay:calc(var(--i,0) * 70ms + 120ms),1.2s}
+
+/* ==========================================================================
+   13 · email — الإيميلات التلقائية
+   ========================================================================== */
+.o-mail{gap:clamp(8px,1.3vh,14px);min-height:0}
+.o-events{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,.9vw,13px)}
+.o-ev{
+  display:flex;align-items:center;gap:clamp(6px,.85vw,12px);min-width:0;
+  padding:clamp(8px,1.45vh,16px) clamp(9px,.95vw,15px);
+  border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);
+}
+.o-ev-b{flex:1;min-width:0}
+.o-ev-b b{
+  display:block;font-size:clamp(11px,1.15vw,14.5px);font-weight:800;color:var(--bone);
+  line-height:1.25;white-space:nowrap;
+}
+.o-ev-b span{
+  display:block;font-size:clamp(9px,.9vw,11.5px);color:var(--tx-mut);line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.o-ev-arw{flex:none;display:flex;color:var(--saffron);opacity:.7}
+.o-ev-arw>svg{width:clamp(14px,1.6vw,20px);height:18px;display:block}
+
+/* queue strip ------------------------------------------------------------ */
+.o-queue{
+  display:flex;flex-direction:column;gap:clamp(6px,.95vh,11px);
+  padding:clamp(8px,1.1vh,13px) clamp(10px,1vw,16px);
+  border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);
+}
+.o-q-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.o-q-head b{font-size:clamp(11px,1.18vw,15px);font-weight:800;color:var(--bone);white-space:nowrap}
+.o-q-head span{font-size:clamp(9px,.9vw,12px);color:var(--tx-mut)}
+.o-q-rail{
+  position:relative;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(5px,1.1vw,16px);padding-block:clamp(3px,.7vh,10px);
+}
+.o-q-rail::before{
+  content:"";position:absolute;inset-block-start:calc(clamp(28px,3.1vw,40px) / 2 + clamp(2px,.4vh,6px));inset-inline:13%;height:1.5px;
+  border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(233,162,59,.42) 0 6px,transparent 6px 12px);
+}
+.o-q-dot{
+  position:absolute;top:calc(clamp(28px,3.1vw,40px) / 2 + clamp(2px,.4vh,6px) - 4.5px);
+  width:9px;height:9px;border-radius:50%;z-index:2;
+  background:var(--saffron);box-shadow:0 0 12px var(--glow);
+}
+.slide.is-active .o-q-dot{animation:o-travel 5.6s linear .4s infinite}
+.o-qstage{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;
+}
+.o-q-n{
+  width:clamp(28px,3.1vw,40px);height:clamp(28px,3.1vw,40px);border-radius:50%;
+  display:grid;place-items:center;flex:none;
+  background:var(--ink-2);border:1.5px solid var(--stroke-2);color:var(--saffron);
+  font-weight:800;font-size:clamp(10px,1.05vw,14px);font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 4px rgba(11,41,40,.85);
+}
+.o-qstage b{
+  font-size:clamp(10px,1.02vw,13.5px);font-weight:700;color:var(--tx-soft);line-height:1.3;
+}
+.o-qsub{
+  font-size:clamp(9px,.88vw,11.5px);color:var(--tx-mut);line-height:1.35;
+}
+.o-qstage.o-ok .o-q-n{
+  background:rgba(47,125,91,.18);border-color:rgba(47,125,91,.55);color:#9CD9BB;
+}
+.o-qstage.o-ok b{color:#9CD9BB}
+
+/* offline fallback branch */
+.o-q-fb{
+  display:flex;align-items:center;gap:clamp(5px,.8vw,11px);flex-wrap:wrap;
+  padding:clamp(5px,.85vh,9px) clamp(8px,.9vw,13px);
+  border-radius:var(--r-s);border:1px dashed rgba(184,67,47,.36);background:rgba(184,67,47,.06);
+}
+.o-q-fb .o-lab{
+  flex:none;font-size:clamp(8.5px,.84vw,11px);font-weight:800;color:#E7A496;white-space:nowrap;
+}
+.o-q-retry{
+  min-width:0;font-size:clamp(9px,.88vw,11.5px);color:var(--tx-mut);line-height:1.5;
+}
+.o-q-retry b{color:var(--saffron-2);font-weight:700;white-space:nowrap}
+.o-q-fail{
+  margin-inline-start:auto;flex:none;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+  font-size:clamp(9px,.88vw,11.5px);font-weight:700;color:#E7A496;
+}
+.o-q-fail>svg{width:12px;height:12px;flex:none}
+.o-q-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:7px;
+  background:rgba(233,162,59,.16);border:1px solid var(--stroke-2);
+  color:var(--saffron-2);font-weight:700;font-size:clamp(8.5px,.84vw,11px);
+}
+.o-q-btn>svg{width:10px;height:10px;flex:none}
+
+/* ==========================================================================
+   14 · trust — الثقة والتسليم (finale)
+   ========================================================================== */
+.o-trust{gap:clamp(8px,1.35vh,18px);align-items:center;text-align:center;min-height:0}
+.o-trust .o-lead{max-width:52ch;text-align:center}
+.o-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.9vw,13px);width:100%}
+.o-tcard{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;
+  padding:clamp(8px,1.25vh,15px) clamp(7px,.85vw,13px);
+  border-radius:var(--r-m);border:1px solid var(--stroke);background:var(--card);
+}
+.o-tcard .o-ibx{width:32px;height:32px;border-radius:10px}
+.o-tcard b{font-size:clamp(10.5px,1.1vw,14px);font-weight:800;color:var(--bone);line-height:1.3}
+.o-tsub{font-size:clamp(9px,.9vw,11.5px);color:var(--tx-mut);line-height:1.45}
+.o-grade{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:clamp(7px,1.05vh,12px) clamp(10px,1.1vw,18px);
+  border-radius:var(--r-m);border:1px solid var(--stroke-2);
+  background:linear-gradient(100deg,rgba(233,162,59,.14),rgba(233,162,59,.03));
+}
+.o-grade b{font-size:clamp(10.5px,1.08vw,13.5px);font-weight:800;color:var(--saffron-2);white-space:nowrap}
+.o-grade span{font-size:clamp(9.5px,.98vw,13px);color:var(--tx-soft);line-height:1.5}
+.o-grade .o-ibx{width:26px;height:26px;border-radius:8px}
+.o-grade .o-ibx>svg{width:14px;height:14px}
+
+.o-close{
+  width:100%;display:flex;flex-direction:column;align-items:center;
+  gap:clamp(4px,.7vh,9px);padding-top:clamp(6px,1vh,13px);
+}
+.o-close-rule{
+  width:min(300px,58%);height:1px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--saffron) 50%,transparent);opacity:.75;
+}
+.o-close-mark{width:clamp(22px,2.3vw,32px);height:clamp(22px,2.3vw,32px);color:var(--saffron-2)}
+.o-close-mark>svg{width:100%;height:100%;display:block;
+  filter:drop-shadow(0 6px 18px rgba(233,162,59,.32))}
+.o-close-line{
+  margin:0;font-weight:800;letter-spacing:-.015em;line-height:1.25;
+  font-size:clamp(15px,1.95vw,27px);
+  background:linear-gradient(178deg,#FFFFFF 8%,#E4EFE9 58%,var(--saffron-2) 130%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.o-close-sub{margin:0;font-size:clamp(9.5px,1vw,12.5px);color:var(--tx-mut);line-height:1.5}
+
+/* ==========================================================================
+   responsive
+   ========================================================================== */
+@media (max-width:900px){
+  .o-roles,.o-inv,.o-rep,.o-mail,.o-trust{gap:12px}
+
+  /* roles: keep the 5-up strip, tiers stack naturally */
+  .o-rolebar{gap:6px}
+  .o-tier-d{white-space:normal}
+
+  /* inventory: vertical flow */
+  .o-flow{grid-template-columns:1fr;gap:2px}
+  .o-arw{padding-block:3px}
+  .o-arw>svg{width:16px;height:16px;transform:rotate(-90deg)}
+  .o-branches{grid-template-columns:1fr 1fr}
+  .o-rec-r{font-size:12px}
+  .o-tbl th,.o-tbl td{padding-block:5px}
+
+  /* reports: sheet on top, equation under it */
+  .o-rep-grid{grid-template-columns:1fr;gap:12px}
+  .o-paper{flex:none;max-width:430px;width:100%;margin-inline:auto;min-height:0}
+  .o-actions{justify-content:center}
+  .o-drawer{max-width:540px;width:100%;margin-inline:auto}
+
+  /* email */
+  .o-events{grid-template-columns:1fr}
+
+  /* trust */
+  .o-cards{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:640px){
+  /* ---- roles ---- */
+  .o-rolebar{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+  .o-role{
+    flex-direction:row;align-items:center;gap:6px;
+    padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.05);
+  }
+  .o-role::after{display:none}
+  .o-role-nm{font-size:10.5px}
+  .o-role-tag{font-size:9.5px}
+  .o-tier{padding:8px 10px;gap:6px}
+  .o-tier-d{display:none}
+  .o-tier-t{font-size:12px}
+  .o-tier-who{font-size:9.5px;padding:2px 8px}
+  .o-chip{padding:2px 7px;font-size:10px;gap:5px}
+  .o-cbx{width:10px;height:10px}
+  .o-acc{flex-direction:column;align-items:stretch;gap:7px}
+  .o-acc-f{gap:5px}
+
+  /* ---- inventory ---- */
+  .o-node-h{font-size:12px}
+  .o-branch{padding:6px 8px}
+  .o-branch-p{font-size:9.5px}
+  .o-u{display:none}
+  .o-tbl{font-size:9.5px}
+  .o-tbl th{font-size:8.5px;padding-inline:4px}
+  .o-tbl td{padding-inline:4px}
+  .o-stock-h span{display:none}
+
+  /* ---- reports ---- */
+  .o-paper{max-width:340px}
+  .o-eq{padding:8px 10px}
+  .o-eq-row{font-size:10.5px;gap:5px}
+  .o-eq-total{font-size:11.5px}
+  .o-eq-box b{font-size:15px}
+  .o-note{justify-content:center;text-align:center}
+
+  /* ---- email ---- */
+  .o-q-rail::before{inset-inline:16%}
+  .o-qstage b{font-size:10px}
+  .o-qsub{font-size:8.5px}
+  .o-q-fail{margin-inline-start:0}
+  .o-q-fb{gap:6px}
+
+  /* ---- trust ---- */
+  .o-tcard{padding:9px 10px}
+  .o-grade{justify-content:flex-start;text-align:start}
+  .o-grade span{font-size:10px}
+  .o-close-line{font-size:17px}
+}
+
+/* laptop screens ~600–700px tall: shave vertical padding */
+@media (max-height:660px) and (min-width:901px){
+  .o-roles,.o-inv,.o-rep,.o-mail,.o-trust{gap:9px}
+  .o-tier{padding:8px 13px}
+  .o-role{padding:7px 11px}
+  .o-chip{padding:2px 8px}
+  .o-paper{padding:9px 13px}
+  .o-eq{padding:8px 13px}
+}
+
+</style>
+</head>
+<body class="is-loading">
+
+<div class="bg" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+  <span class="grid-lines"></span>
+</div>
+
+<main id="deck" class="deck" role="region" aria-roledescription="عرض تقديمي" aria-label="عرض رواج"></main>
+
+<header class="brandbar">
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none">
+      <rect x="1" y="1" width="30" height="30" rx="9" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+      <path d="M9.5 23V11.5h5.2c2.6 0 4.3 1.5 4.3 3.8 0 1.8-1 3-2.6 3.5l3.4 4.2h-3.1l-2.9-3.8h-1.6V23H9.5Zm2.7-6h2.4c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6h-2.4V17Z" fill="currentColor"/>
+      <circle cx="24.5" cy="9.5" r="2.2" fill="#E9A23B"/>
+    </svg>
+  </div>
+  <div class="brand-name">رواج<span class="brand-sub">نظام نقاط بيع</span></div>
+</header>
+
+<div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+
+<nav class="controls" aria-label="التنقل">
+  <button id="btnPrev" class="navbtn" type="button" aria-label="السابق">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="counter" aria-live="polite"><b id="cur">1</b><span>/</span><i id="total">14</i></div>
+  <button id="btnNext" class="navbtn" type="button" aria-label="التالي">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="btnFull" class="navbtn ghost" type="button" aria-label="ملء الشاشة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</nav>
+
+<div id="dots" class="dots" role="tablist" aria-label="الشرائح"></div>
+
+<div id="hint" class="hint">
+  <span>اسحب بإصبعك أو استخدم</span>
+  <kbd>←</kbd><kbd>→</kbd>
+  <span>·</span>
+  <kbd>F</kbd><span>لملء الشاشة</span>
+</div>
+
+<script>
+/* js/slides-core.js */
+/* ============================================================================
+   Slides 1–5 · cover, problem, solution, audiences, daily cycle
+   Reference implementation for the other slide groups.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var S = (window.SLIDES = window.SLIDES || []);
+
+  var I = {
+    offline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/><path d="M3 3l18 18"/></svg>',
+    arabic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 5v14"/><path d="M14 10h6M17 10v9"/><path d="M3 19h4"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/></svg>',
+    paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>',
+    money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6-1.2A3.9 3.9 0 0 1 18 18Z"/></svg>',
+    lang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg>',
+    restaurant: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11"/><path d="M16 3c-1.6 1-2.5 2.6-2.5 4.5S14.4 11 16 11v10"/></svg>',
+    cafe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M3 21h14"/></svg>',
+    salon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9 15 19 4M15 15 5 4"/></svg>',
+    shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11H4z"/><path d="M4 9 6 4h12l2 5"/><path d="M9.5 20v-5h5v5"/></svg>'
+  };
+
+  /* ---------------------------------------------------------------- 1 cover */
+  S.push({
+    order: 1,
+    id: 'cover',
+    html: `
+      <div class="wrap center c-cover">
+        <div class="c-mark" data-anim="zoom">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="9" stroke="currentColor" stroke-width="1.4" opacity=".4"/>
+            <path d="M9.5 23V11.5h5.2c2.6 0 4.3 1.5 4.3 3.8 0 1.8-1 3-2.6 3.5l3.4 4.2h-3.1l-2.9-3.8h-1.6V23H9.5Zm2.7-6h2.4c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6h-2.4V17Z" fill="currentColor"/>
+            <circle cx="24.5" cy="9.5" r="2.4" fill="#E9A23B"/>
+          </svg>
+        </div>
+        <p class="eyebrow" data-anim="up">نظام نقاط بيع · لمشاريع صغيرة</p>
+        <h1 class="c-display" data-anim="up">رواج</h1>
+        <div class="c-rule" data-anim="line"></div>
+        <p class="lead c-lead" data-anim="up">
+          نظام نقطة بيع ويب لمشروعك الصغير — يشتغل <b class="accent">من غير إنترنت</b>،
+          عربي بالكامل، وبيغطّي البيع والطاولات والتقارير والطباعة الحرارية.
+        </p>
+        <div class="c-chips" data-anim="up">
+          <span class="pill on">يعمل أوفلاين</span>
+          <span class="pill">بيع صالة · تيك أواي · دليفري</span>
+          <span class="pill">طاولات وحسابات مفتوحة</span>
+          <span class="pill">مخزون ووصفات</span>
+          <span class="pill">تقارير ودرج</span>
+        </div>
+      </div>`
+  });
+
+  /* -------------------------------------------------------------- 2 problem */
+  S.push({
+    order: 2,
+    id: 'problem',
+    html: `
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" data-anim="up">المشكلة</p>
+          <h2 class="h2" data-anim="up" style="margin-top:8px">
+            إدارة مشروع صغير على الورق<br>بتاكل وقتك وفلوسك
+          </h2>
+        </div>
+        <div class="grid g2">
+          <div class="card c-pain" data-anim="up">
+            <div class="c-pain-ico">${I.paper}</div>
+            <div>
+              <h3>الأوردرات بتتوه</h3>
+              <p>ورق وقلم وأوردرات مش مسجّلة — والدرج مش مظبوط آخر اليوم.</p>
+            </div>
+          </div>
+          <div class="card c-pain" data-anim="up">
+            <div class="c-pain-ico">${I.money}</div>
+            <div>
+              <h3>أنظمة غالية</h3>
+              <p>برامج كبيرة باشتراك شهري وتدريب طويل — مش على مقاس مشروع صغير.</p>
+            </div>
+          </div>
+          <div class="card c-pain" data-anim="up">
+            <div class="c-pain-ico">${I.cloud}</div>
+            <div>
+              <h3>النت بيقطع</h3>
+              <p>أنظمة سحابية بتقف لما الإنترنت يقع… والبيع ماينفعش يقف.</p>
+            </div>
+          </div>
+          <div class="card c-pain" data-anim="up">
+            <div class="c-pain-ico">${I.lang}</div>
+            <div>
+              <h3>واجهة إنجليزي</h3>
+              <p>الموظف بيتلخبط، والغلط في التسجيل بيتحوّل لخسارة في الفلوس.</p>
+            </div>
+          </div>
+        </div>
+        <div class="c-punch" data-anim="up">
+          <span class="dot-live"></span>
+          <p>النتيجة: <b>يوم طويل</b>، أرقام مش مضمونة، وقرارات على العمياني.</p>
+        </div>
+      </div>`
+  });
+
+  /* ------------------------------------------------------------- 3 solution */
+  S.push({
+    order: 3,
+    id: 'solution',
+    html: `
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" data-anim="up">الحل</p>
+          <h2 class="h2" data-anim="up" style="margin-top:8px">نظام واحد صغير… بيعمل شغل كبير</h2>
+        </div>
+        <div class="grid g3">
+          <div class="card tint c-pillar" data-anim="up">
+            <div class="c-pillar-ico">${I.offline}</div>
+            <h3>يشتغل أوفلاين ١٠٠٪</h3>
+            <p>كل حاجة على جهازك. الإنترنت قطع؟ البيع كمّل عادي — والسجل محفوظ.</p>
+          </div>
+          <div class="card c-pillar" data-anim="up">
+            <div class="c-pillar-ico">${I.arabic}</div>
+            <h3>عربي بالكامل</h3>
+            <p>واجهة عربي وإنجليزي، وإيصالات عربي سليم على الطابعة الحرارية.</p>
+          </div>
+          <div class="card c-pillar" data-anim="up">
+            <div class="c-pillar-ico">${I.light}</div>
+            <h3>خفيف وحميل</h3>
+            <p>من غير تثبيت ومن غير مكتبات خارجية — فك الضغط وشغّل وابدأ.</p>
+          </div>
+        </div>
+        <div class="c-facts">
+          <div class="c-fact" data-anim="up"><b class="num">01</b><span>ملف قاعدة بيانات واحد<br>للنسخ الاحتياطي</span></div>
+          <div class="c-fact" data-anim="up"><b class="num">00</b><span>مكتبات خارجية<br>ولا خطوات تثبيت</span></div>
+          <div class="c-fact" data-anim="up"><b class="num">58/80</b><span>ملّيمتر — يدعم<br>الطابعات الحرارية</span></div>
+        </div>
+      </div>`
+  });
+
+  /* ------------------------------------------------------------ 4 audiences */
+  S.push({
+    order: 4,
+    id: 'audiences',
+    html: `
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" data-anim="up">لمين</p>
+          <h2 class="h2" data-anim="up" style="margin-top:8px">أربع أنشطة… نسخة على مقاس كل واحد</h2>
+        </div>
+        <div class="grid g4">
+          <div class="card c-act" data-anim="up">
+            <div class="c-act-top"><div class="c-act-ico">${I.restaurant}</div><h3>مطعم</h3></div>
+            <ul><li>صالة وطاولات</li><li>تيك أواي</li><li>دليفري وطيارين</li><li>مخزون ووصفات</li></ul>
+          </div>
+          <div class="card c-act" data-anim="up">
+            <div class="c-act-top"><div class="c-act-ico">${I.cafe}</div><h3>كافيه</h3></div>
+            <ul><li>صالة وطاولات</li><li>تيك أواي</li><li>المشروبات مش بتطبع في المطبخ</li><li>مخزون</li></ul>
+          </div>
+          <div class="card c-act" data-anim="up">
+            <div class="c-act-top"><div class="c-act-ico">${I.salon}</div><h3>صالون / خدمات</h3></div>
+            <ul><li>بيع مباشر</li><li>موظفين الخدمة</li><li>بدون طاولات</li><li>بدون مخزون</li></ul>
+          </div>
+          <div class="card c-act" data-anim="up">
+            <div class="c-act-top"><div class="c-act-ico">${I.shop}</div><h3>محل منتجات</h3></div>
+            <ul><li>بيع مباشر</li><li>مخزون وأسعار</li><li>بدون طاولات</li><li>تقارير يومية</li></ul>
+          </div>
+        </div>
+        <div class="c-note" data-anim="up">
+          <span class="pill on">تلقائي</span>
+          <span><b>الترخيص بيظبّط المميزات حسب النشاط</b> — والأدمن يقدر يعدّلها بعد كده من الإعدادات.</span>
+        </div>
+      </div>`
+  });
+
+  /* ---------------------------------------------------------------- 5 cycle */
+  S.push({
+    order: 5,
+    id: 'cycle',
+    html: `
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" data-anim="up">دورة اليوم</p>
+          <h2 class="h2" data-anim="up" style="margin-top:8px">يوم عمل كامل… من أول فتحة لآخر تقرير</h2>
+        </div>
+        <div class="c-steps">
+          <div class="c-step" data-anim="up">
+            <div class="c-step-n">1</div>
+            <h3>افتح الفترة</h3>
+            <p>برصيد الدرج اللي في الكاش</p>
+          </div>
+          <div class="c-step" data-anim="up">
+            <div class="c-step-n">2</div>
+            <h3>اتبِع</h3>
+            <p>صالة · تيك أواي · دليفري</p>
+          </div>
+          <div class="c-step" data-anim="up">
+            <div class="c-step-n">3</div>
+            <h3>قفّل الطيار</h3>
+            <p>التحصيل واليومية والفرق</p>
+          </div>
+          <div class="c-step" data-anim="up">
+            <div class="c-step-n">4</div>
+            <h3>اقفل الفترة</h3>
+            <p>عدّ الكاش وتحديد الفرق</p>
+          </div>
+          <div class="c-step" data-anim="up">
+            <div class="c-step-n">5</div>
+            <h3>اطبع التقرير</h3>
+            <p>A4 بكل الأقسام</p>
+          </div>
+        </div>
+        <div class="c-punch" data-anim="up">
+          <span class="dot-live"></span>
+          <p>وكل حركة مسجّلة <b>باسم اللي عملها ووقت ما اتعملت</b> — من فتح الفترة لحد قفلها.</p>
+        </div>
+      </div>`
+  });
+})();
+
+</script>
+<script>
+/* js/slides-pos.js */
+/* ============================================================================
+   Slides 6–9 · شاشة البيع · الطاولات · طرق الدفع · الإيصال والطباعة
+   Prefix: .p-   (scoped to this group only — never touches .c- / .o-)
+   Product truth: rawag/Rawag/app/static/app.js + README.md
+   ========================================================================== */
+(function () {
+  'use strict';
+  var S = (window.SLIDES = window.SLIDES || []);
+
+  var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+
+  var I = {
+    mark: '<svg viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="9" stroke="currentColor" stroke-width="1.5" opacity=".4"/><path d="M9.5 23V11.5h5.2c2.6 0 4.3 1.5 4.3 3.8 0 1.8-1 3-2.6 3.5l3.4 4.2h-3.1l-2.9-3.8h-1.6V23H9.5Zm2.7-6h2.4c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6h-2.4V17Z" fill="currentColor"/><circle cx="24.5" cy="9.5" r="2.2" fill="#E9A23B"/></svg>',
+    search: '<svg ' + SV + '><circle cx="11" cy="11" r="6.6"/><path d="M15.9 15.9 21 21"/></svg>',
+    lines: '<svg ' + SV + '><path d="M4 6.5h11M4 12h16M4 17.5h8"/></svg>',
+    server: '<svg ' + SV + '><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
+    bell: '<svg ' + SV + '><path d="M6 17h12l-1.7-2.7v-3.1a4.3 4.3 0 0 0-8.6 0v3.1L6 17Z"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
+    xc: '<svg ' + SV + '><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>',
+    lock: '<svg ' + SV + '><rect x="4.5" y="10" width="15" height="10" rx="2.4"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10M12 14v2.2"/></svg>',
+    table: '<svg ' + SV + '><path d="M3 10.5h18M5.5 10.5 4 20M18.5 10.5 20 20M12 10.5V20"/></svg>',
+    ban: '<svg ' + SV + '><circle cx="12" cy="12" r="8.5"/><path d="M6.6 17.4 17.4 6.6"/></svg>',
+    toggle: '<svg ' + SV + '><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.6" cy="12" r="2.9"/></svg>',
+    drawer: '<svg ' + SV + '><rect x="3" y="4" width="18" height="16" rx="2.4"/><path d="M3 12h18M9.5 8h5M9.5 16h5"/></svg>',
+    browser: '<svg ' + SV + '><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><path d="M2.5 9h19M6 7h.01M8.6 7h.01"/></svg>',
+    net: '<svg ' + SV + '><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
+    page: '<svg ' + SV + '><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h4M9 15.5h6"/></svg>',
+    printer: '<svg ' + SV + '><path d="M7 9.5V4h10v5.5"/><rect x="4" y="9.5" width="16" height="7" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>',
+    cash: '<svg ' + SV + '><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>',
+    card: '<svg ' + SV + '><rect x="2" y="5" width="20" height="14" rx="2.4"/><path d="M2 10h20M6 15h4"/></svg>',
+    phone: '<svg ' + SV + '><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 18.6h3.2"/></svg>',
+    wallet: '<svg ' + SV + '><path d="M20 7H5a2 2 0 0 1 0-4h13v4Z"/><path d="M3 5v13a2.5 2.5 0 0 0 2.5 2.5H20V7"/><circle cx="16.6" cy="13.4" r="1.2"/></svg>',
+    refresh: '<svg ' + SV + '><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5.4h-5.3"/></svg>'
+  };
+
+  /* ------------------------------------------------------------- shared bits */
+  var PRODS = [
+    ['برجر دجاج', 130], ['برجر لحم', 150], ['شاورما فراخ', 95],
+    ['شيش طاووق', 140], ['كفتة مشوية', 120], ['بطاطس', 40],
+    ['كولا', 20], ['عصير مانجو', 30], ['مياه', 10],
+    ['شاي', 15], ['جبنة إضافية', 15], ['صوص حار', 10]
+  ];
+  var prodsHTML = PRODS.map(function (p, i) {
+    return '<div class="p-prod' + (i === 0 ? ' on' : '') + '"><b>' + p[0] + '</b>' +
+      '<span>' + p[1] + ' <i>ج.م</i></span></div>';
+  }).join('');
+
+  var TABLES = [
+    { n: '1' },
+    { n: '2', amt: '260', seq: '123', g: '2', t: '12' },
+    { n: '3' },
+    { n: '4', amt: '399', seq: '124', g: '2', t: '24', hot: true },
+    { n: '5', amt: '120', seq: '125', g: '1', t: '6' },
+    { n: '6' },
+    { n: '7', amt: '85', seq: '126', g: '3', t: '4' },
+    { n: '8' }
+  ];
+  var tablesHTML = TABLES.map(function (t) {
+    var cls = 'p-tc ' + (t.amt ? 'busy' : 'free') + (t.hot ? ' hot' : '');
+    return '<div class="' + cls + '">' +
+      '<div class="p-tc-h"><b class="p-tc-n num">' + t.n + '</b>' +
+      (t.amt ? '<span class="p-tc-b">مفتوحة</span>' : '') + '</div>' +
+      (t.amt
+        ? '<div class="p-tc-amt num">' + t.amt + '</div>' +
+          '<div class="p-tc-meta">#' + t.seq + ' · ' + t.g + ' أفراد · ' + t.t + ' د</div>'
+        : '<div class="p-tc-empty">فاضية</div>') +
+      '</div>';
+  }).join('');
+
+  /* ======================================================================== 6 */
+  S.push({
+    order: 6,
+    id: 'pos-screen',
+    html: `
+      <div class="wrap p-s p-s6">
+        <header class="p-top">
+          <div class="p-top-txt">
+            <p class="eyebrow" data-anim="up">شاشة البيع</p>
+            <h2 class="h2" data-anim="up">شاشة بيع… <b class="accent">أسرع من الورق</b></h2>
+          </div>
+          <p class="p-sub" data-anim="up">الأصناف قدامك، الأوردر في عمود واحد، وزرار واحد بيقفل البيعة — من غير ورق ولا حسابات على الآلة الحاسبة.</p>
+        </header>
+
+        <div class="p-body p-body-6">
+          <div class="p-plate p-ui" data-anim="zoom">
+            <div class="p-ui-bar">
+              <span class="p-ui-brand"><i class="p-ui-mark">${I.mark}</i>رواج <em>نقطة البيع</em></span>
+              <span class="p-ui-pill"><i class="dot-live"></i>الفترة مفتوحة</span>
+              <span class="p-ui-user">أحمد<em>كاشير</em></span>
+            </div>
+            <div class="p-ui-app">
+              <div class="p-posl" data-anim="up">
+                <div class="p-search p-ring">
+                  <i class="p-search-ic">${I.search}</i>
+                  <span>ابحث باسم الصنف…</span>
+                  <b class="p-caret"></b>
+                </div>
+                <div class="p-chips">
+                  <span class="p-chip on">الكل</span>
+                  <span class="p-chip">وجبات</span>
+                  <span class="p-chip">مشروبات</span>
+                  <span class="p-chip">إضافات</span>
+                </div>
+                <div class="p-prods">${prodsHTML}</div>
+              </div>
+
+              <div class="p-cart" data-anim="up">
+                <div class="p-seg"><span class="on">صالة</span><span>تيك أواي</span><span>دليفري</span></div>
+                <div class="p-tabrow">
+                  <span class="p-tabname">طاولة <b>4</b></span>
+                  <span>2 أفراد · حساب مفتوح</span>
+                </div>
+                <div class="p-lines">
+                  <div class="p-line">
+                    <div class="p-l-main"><b>برجر دجاج</b><small>+ جبنة · بدون بصل</small></div>
+                    <span class="p-qty num"><i>−</i>2<i>+</i></span>
+                    <b class="p-l-tot num">290</b>
+                  </div>
+                  <div class="p-line">
+                    <div class="p-l-main"><b>بطاطس</b><small>حجم كبير</small></div>
+                    <span class="p-qty num"><i>−</i>1<i>+</i></span>
+                    <b class="p-l-tot num">40</b>
+                  </div>
+                  <div class="p-line">
+                    <div class="p-l-main"><b>كولا</b><small>مثلجة</small></div>
+                    <span class="p-qty num"><i>−</i>1<i>+</i></span>
+                    <b class="p-l-tot num">20</b>
+                  </div>
+                </div>
+                <div class="p-totals">
+                  <div class="p-trow"><span>الإجمالي الفرعي</span><b class="num">350</b></div>
+                  <div class="p-trow"><span>ضريبة 14%</span><b class="num">49</b></div>
+                  <div class="p-trow p-final"><span>الإجمالي</span><b>399 <i>ج.م</i></b></div>
+                </div>
+                <div class="p-cta">تأكيد الأوردر</div>
+                <div class="p-clear">مسح الأوردر</div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="p-notes">
+            <li class="p-note" data-anim="up">
+              <b class="p-note-n num">01</b>
+              <div><strong>بحث فوري</strong><span>اكتب أول حرفين من اسم الصنف — يظهر في نفس اللحظة.</span></div>
+            </li>
+            <li class="p-note" data-anim="up">
+              <b class="p-note-n num">02</b>
+              <div><strong>إضافات وملاحظات</strong><span>جبنة زيادة، بدون بصل… بتتسجل مع الصنف وتطلع على المطبخ والشيك.</span></div>
+            </li>
+            <li class="p-note" data-anim="up">
+              <b class="p-note-n num">03</b>
+              <div><strong>حساب على السيرفر</strong><span>الإجمالي والضريبة والخصم بيتحسبوا في السيرفر، مش في المتصفح.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>`
+  });
+
+  /* ======================================================================== 7 */
+  S.push({
+    order: 7,
+    id: 'tables',
+    html: `
+      <div class="wrap p-s p-s7">
+        <header class="p-top">
+          <div class="p-top-txt">
+            <p class="eyebrow" data-anim="up">الطاولات والحسابات المفتوحة</p>
+            <h2 class="h2" data-anim="up">حساب الطاولة… <b class="accent">مفتوح ومظبوط</b></h2>
+          </div>
+          <p class="p-sub" data-anim="up">الطاولة بتفضل مفتوحة لحد ما تتدفع، وكل إضافة بتتسجل باسم اللي ضافها ووقتها.</p>
+        </header>
+
+        <div class="p-body p-body-7">
+          <div class="p-plate p-map" data-anim="zoom">
+            <div class="p-map-top">
+              <b class="p-map-title">الطاولات</b>
+              <span class="p-map-pill">4 مفتوحة من 8</span>
+              <span class="p-map-hint">بيتحدّث تلقائي</span>
+              <span class="p-map-ic">${I.refresh}</span>
+            </div>
+            <div class="p-tgrid">${tablesHTML}</div>
+            <div class="p-acts">
+              <span class="p-act">إرسال للمطبخ</span>
+              <span class="p-act">إضافة أصناف</span>
+              <span class="p-act">نقل الطاولة</span>
+              <span class="p-act">طباعة الشيك</span>
+              <span class="p-act on">الدفع</span>
+            </div>
+          </div>
+
+          <div class="p-facts">
+            <div class="p-fact" data-anim="up">
+              <span class="p-fact-ico">${I.bell}</span>
+              <div><b>كل إضافة للمطبخ لوحدها</b><p>أي أصناف تتحط على حساب مفتوح تطلع تذكرة مطبخ جديدة بعلامة «إضافة».</p></div>
+            </div>
+            <div class="p-fact" data-anim="up">
+              <span class="p-fact-ico">${I.xc}</span>
+              <div><b>إلغاء صنف بسبب إجباري</b><p>بعد ما الصنف يروح المطبخ، إلغاؤه محتاج سبب — وبتطلع ورقة «ملغي» للمطبخ.</p></div>
+            </div>
+            <div class="p-fact" data-anim="up">
+              <span class="p-fact-ico">${I.lock}</span>
+              <div><b>قفل الفترة بيتوقف</b><p>طول ما فيه حساب طاولة مفتوح، النظام بيرفض يقفل الفترة وبيوريك الحسابات المفتوحة.</p></div>
+            </div>
+            <div class="p-punch" data-anim="up">
+              <span class="dot-live"></span>
+              <p>الحساب بيفضل <b>مفتوح على الطاولة</b> — الكاشير الجاي يكمّل عليه عادي.</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  });
+
+  /* ======================================================================== 8 */
+  S.push({
+    order: 8,
+    id: 'payments',
+    html: `
+      <div class="wrap p-s p-s8">
+        <header class="p-top">
+          <div class="p-top-txt">
+            <p class="eyebrow" data-anim="up">طرق الدفع</p>
+            <h2 class="h2" data-anim="up">كل طريقة… <b class="accent">ورقمها المرجعي</b></h2>
+          </div>
+          <p class="p-sub" data-anim="up">الكاشير بيسجل الطريقة والرقم المرجعي بعد ما العميل يدفع — والسجل كله بيروح للتقرير.</p>
+        </header>
+
+        <div class="p-body p-body-8">
+          <div class="p-plate p-pay" data-anim="zoom">
+            <div class="p-pay-top">
+              <b>الدفع</b>
+              <span class="p-pay-sub">طاولة 4 · #124</span>
+              <span class="p-pay-x">×</span>
+            </div>
+            <div class="p-pay-total">
+              <span>الإجمالي</span>
+              <b>399 <i>ج.م</i></b>
+            </div>
+
+            <div class="p-pms" data-anim="up">
+              <div class="p-pm on">${I.cash}<span>كاش</span></div>
+              <div class="p-pm">${I.card}<span>فيزا</span></div>
+              <div class="p-pm">${I.phone}<span>إنستا باي</span></div>
+              <div class="p-pm">${I.phone}<span>باي موب</span></div>
+              <div class="p-pm">${I.wallet}<span>محفظة</span></div>
+            </div>
+
+            <div class="p-pay-det" data-anim="up">
+              <div class="p-panel on">
+                <div class="p-panel-h"><b>كاش</b><span>المبلغ المستلم</span></div>
+                <div class="p-in num">500</div>
+                <div class="p-quick num"><span>399</span><span class="on">500</span><span>600</span></div>
+                <div class="p-change"><span>الباقي</span><b class="num">101</b></div>
+              </div>
+              <div class="p-panel off">
+                <div class="p-panel-h"><b>فيزا / إنستا باي</b><span>الرقم المرجعي</span></div>
+                <div class="p-in ph">اكتب رقم العملية…</div>
+                <div class="p-panel-note">إجباري لو الأدمن فعّل الخيار ده من الإعدادات.</div>
+                <div class="p-change"><span>بيتسجل في الإيصال والتقرير</span></div>
+              </div>
+            </div>
+
+            <div class="p-pay-foot">
+              <span class="p-cancel">إلغاء</span>
+              <span class="p-go">تأكيد الدفع</span>
+            </div>
+          </div>
+
+          <div class="p-facts">
+            <div class="p-fact" data-anim="up">
+              <span class="p-fact-ico">${I.ban}</span>
+              <div><b>مفيش ربط ببوابات دفع</b><p>الكاشير بيسجل الطريقة والرقم المرجعي يدوي، بعد ما العميل يدفع فعلاً.</p></div>
+            </div>
+            <div class="p-fact" data-anim="up">
+              <span class="p-fact-ico">${I.toggle}</span>
+              <div><b>كل طريقة ليها تفعيل وإيقاف</b><p>الأدمن بيوقف أو يفعّل أي طريقة، ويقدر يخلي الرقم المرجعي إجباري.</p></div>
+            </div>
+            <div class="p-fact" data-anim="up">
+              <span class="p-fact-ico">${I.drawer}</span>
+              <div><b>الكاش بس هو اللي في الدرج</b><p>حساب الدرج بيتحسب من الكاش المباشر فقط — الفيزا والمحفظة في التقرير مش في الدرج.</p></div>
+            </div>
+            <div class="p-punch" data-anim="up">
+              <span class="dot-live"></span>
+              <p>تقرير الفترة بيفصّل المبيعات <b>حسب طريقة الدفع</b> والرقم المرجعي.</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  });
+
+  /* ======================================================================== 9 */
+  S.push({
+    order: 9,
+    id: 'receipt',
+    html: `
+      <div class="wrap p-s p-s9">
+        <header class="p-top">
+          <div class="p-top-txt">
+            <p class="eyebrow" data-anim="up">الإيصال والطباعة</p>
+            <h2 class="h2" data-anim="up">إيصال عربي… <b class="accent">بيطلع سليم</b></h2>
+          </div>
+          <p class="p-sub" data-anim="up">الإيصال وتذكرة المطبخ بيتترسموا في المتصفح ويتطبعوا كصورة على الطابعة الحرارية.</p>
+        </header>
+
+        <div class="p-body p-body-9">
+          <div class="p-rcpt-wrap" data-anim="right">
+            <div class="p-rcpt">
+              <span class="p-r-mark">${I.mark}</span>
+              <p class="p-r-name">مطعم رواج</p>
+              <p class="p-r-slogan">شغل بيتي · طازة كل يوم</p>
+              <p class="p-r-info">12 شارع النصر، المعادي<br><span class="num">0100 122 3344</span></p>
+              <hr class="p-r-hr">
+              <div class="p-r-row"><b class="num">#124</b><span>صالة</span></div>
+              <div class="p-r-row"><b>طاولة 4 · 2 أفراد</b><span></span></div>
+              <div class="p-r-row"><span>8:42 م</span><span>أحمد</span></div>
+              <hr class="p-r-hr">
+              <div class="p-r-items">
+                <div class="p-r-item"><span>2 × برجر دجاج<small>+ جبنة</small></span><b class="num">290</b></div>
+                <div class="p-r-item"><span>1 × بطاطس</span><b class="num">40</b></div>
+                <div class="p-r-item"><span>1 × كولا</span><b class="num">20</b></div>
+              </div>
+              <hr class="p-r-hr">
+              <div class="p-r-row"><span>الإجمالي الفرعي</span><b class="num">350</b></div>
+              <div class="p-r-row"><span>ضريبة 14%</span><b class="num">49</b></div>
+              <div class="p-r-total"><span>الإجمالي</span><b>399 <i>ج.م</i></b></div>
+              <hr class="p-r-hr">
+              <div class="p-r-row"><span>الدفع</span><b>كاش</b></div>
+              <div class="p-r-row"><span>المستلم</span><b class="num">500</b></div>
+              <div class="p-r-row"><span>الباقي</span><b class="num">101</b></div>
+              <hr class="p-r-hr">
+              <p class="p-r-foot">شكراً لزيارتكم</p>
+              <p class="p-r-brand">RAWAG</p>
+              <span class="p-r-tear"></span>
+            </div>
+            <span class="p-rcpt-cap">ورق حراري · <span class="num">80mm</span></span>
+          </div>
+
+          <div class="p-routes">
+            <div class="p-route" data-anim="left">
+              <span class="p-route-ico">${I.browser}</span>
+              <div class="p-route-b"><b>طباعة من المتصفح</b><span>إيصال 58mm أو 80mm من نافذة الطباعة — من غير أي إعدادات زيادة.</span></div>
+              <span class="p-route-tag num">58/80mm</span>
+            </div>
+            <div class="p-route" data-anim="left">
+              <span class="p-route-ico">${I.net}</span>
+              <div class="p-route-b"><b>طابعة شبكة صامتة</b><span>IP والمنفذ 9100 · ESC/POS — الإيصال بيطلع من غير نافذة طباعة.</span></div>
+              <span class="p-route-tag num">ESC/POS</span>
+            </div>
+            <div class="p-route" data-anim="left">
+              <span class="p-route-ico">${I.printer}</span>
+              <div class="p-route-b"><b>طابعة المطبخ</b><span>تذكرة من غير أسعار، بالإضافات والملاحظات — من نفس الشبكة.</span></div>
+              <span class="p-route-tag">بدون أسعار</span>
+            </div>
+            <div class="p-arabic" data-anim="left">
+              <span class="p-route-ico">${I.page}</span>
+              <p>العربي بيترسم في المتصفح ويتطبع كصورة — <b>فالتشكيل والحروف المتصلة بتطلع سليمة</b> على الورق الحراري.</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  });
+})();
+
+</script>
+<script>
+/* js/slides-ops.js */
+﻿/* ============================================================================
+   Slides 10–14 · operations group
+   10 roles · 11 inventory · 12 reports · 13 email · 14 trust
+   Prefix for every custom class: .o-
+   Registered through window.SLIDES (see js/deck.js).
+   ========================================================================== */
+(function () {
+  'use strict';
+  var S = (window.SLIDES = window.SLIDES || []);
+
+  /* ---------------------------------------------------------------- icons */
+  var I = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/><path d="M12 14.6v2.3"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/><path d="M3.5 12 12 16.5 20.5 12"/><path d="M3.5 16.5 12 21l8.5-4.5"/></svg>',
+    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.8A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2-3.2L14 8.5V3"/><path d="M7.6 15h8.8"/></svg>',
+    arrowL: '<svg viewBox="0 0 36 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M34 6H3"/><path d="M9 1.5 3 6l6 4.5"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7 7.6 20h8.8L17.5 7"/><path d="M10.4 11v5M13.6 11v5"/></svg>',
+    scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M7.5 13h3M7.5 16.5h6"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8L19 7.5V21H6.5V3Z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h7M9.5 16h5"/></svg>',
+    printer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2.2"/><path d="M7 14.5h10V21H7z"/></svg>',
+    void: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.2 14.8 14.8M14.8 9.2 9.2 14.8"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M3.6 6.6 12 13l8.4-6.4"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.7 20h18.6L12 3.5Z"/><path d="M12 9.5v4.6M12 17.3v.1"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.4 2 5.9H4c.5-.5 2-1.9 2-5.9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10.5"/><path d="M7.5 9.5 12 14l4.5-4.5"/><path d="M3.5 17.5v3h17v-3"/></svg>',
+    headset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5v-1.2a8 8 0 0 1 16 0v1.2"/><rect x="2.6" y="13" width="4" height="6.2" rx="2"/><rect x="17.4" y="13" width="4" height="6.2" rx="2"/><path d="M20 19.2v.6a3 3 0 0 1-3 3h-3"/></svg>',
+    award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.4"/><path d="M8.6 13.6 7 21.2l5-2.6 5 2.6-1.6-7.6"/></svg>',
+    mark: '<svg viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="9" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M9.5 23V11.5h5.2c2.6 0 4.3 1.5 4.3 3.8 0 1.8-1 3-2.6 3.5l3.4 4.2h-3.1l-2.9-3.8h-1.6V23H9.5Zm2.7-6h2.4c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6h-2.4V17Z" fill="currentColor"/><circle cx="24.5" cy="9.5" r="2.3" fill="#E9A23B"/></svg>'
+  };
+
+  /* ============================================================== 10 · roles */
+  S.push({
+    order: 10,
+    id: 'roles',
+    html: `
+      <div class="wrap o-roles">
+        <div class="o-head">
+          <p class="eyebrow" data-anim="up">الأدوار والصلاحيات</p>
+          <h2 class="h2" data-anim="up">كل واحد يشوف اللي يخصه… ومش أكتر</h2>
+        </div>
+
+        <div class="o-rolebar" data-anim="up">
+          <div class="o-role o-role--a">
+            <span class="o-role-nm"><i class="o-dot"></i>أدمن</span>
+            <span class="o-role-tag on">كل حاجة</span>
+          </div>
+          <div class="o-role o-role--m">
+            <span class="o-role-nm"><i class="o-dot o-dot--2"></i>مدير</span>
+            <span class="o-role-tag">تشغيل + إدارة</span>
+          </div>
+          <div class="o-role">
+            <span class="o-role-nm"><i class="o-dot o-dot--mut"></i>مساعد مدير</span>
+            <span class="o-role-tag">Checkbox</span>
+          </div>
+          <div class="o-role">
+            <span class="o-role-nm"><i class="o-dot o-dot--mut"></i>كاشير</span>
+            <span class="o-role-tag">Checkbox</span>
+          </div>
+          <div class="o-role o-role--acc">
+            <span class="o-role-nm"><i class="o-dot o-dot--moss"></i>محاسب</span>
+            <span class="o-role-tag ok">قراءة فقط</span>
+          </div>
+        </div>
+
+        <div class="o-tiers">
+          <div class="o-tier o-tier--free" data-anim="up">
+            <div class="o-tier-h">
+              <span class="o-ibx o-moss">${I.check}</span>
+              <b class="o-tier-t">قابلة للتفويض</b>
+              <span class="o-tier-d">المدير بيعلّمها بـ Checkbox لواحد واحد</span>
+              <span class="o-tier-who">مساعد · كاشير</span>
+            </div>
+            <div class="o-chips">
+              <span class="o-chip"><i class="o-cbx o-on"></i>بيع</span>
+              <span class="o-chip"><i class="o-cbx o-on"></i>إلغاء أوردر</span>
+              <span class="o-chip"><i class="o-cbx o-on"></i>عرض الأوردرات</span>
+              <span class="o-chip"><i class="o-cbx"></i>فتح/قفل الفترة</span>
+              <span class="o-chip"><i class="o-cbx o-on"></i>تقفيلة الطيار</span>
+              <span class="o-chip"><i class="o-cbx"></i>إدارة الطيارين</span>
+              <span class="o-chip"><i class="o-cbx"></i>إدارة المنتجات</span>
+              <span class="o-chip"><i class="o-cbx"></i>إدارة العملاء</span>
+            </div>
+          </div>
+
+          <div class="o-tier o-tier--lock" data-anim="up">
+            <div class="o-tier-h">
+              <span class="o-ibx o-saff">${I.lock}</span>
+              <b class="o-tier-t">مش بتتفوّض</b>
+              <span class="o-tier-d">ثابتة مع الدور — مفيش Checkbox تفتحها</span>
+              <span class="o-tier-who">مدير · أدمن</span>
+            </div>
+            <div class="o-chips">
+              <span class="o-chip o-chip--lock">${I.lock}تقرير الفترة</span>
+              <span class="o-chip o-chip--lock">${I.lock}الموظفين</span>
+              <span class="o-chip o-chip--lock">${I.lock}المصاريف</span>
+              <span class="o-chip o-chip--lock">${I.lock}المخزون</span>
+            </div>
+          </div>
+
+          <div class="o-tier o-tier--admin" data-anim="up">
+            <div class="o-tier-h">
+              <span class="o-ibx o-brick">${I.shield}</span>
+              <b class="o-tier-t">الأدمن بس</b>
+              <span class="o-tier-d">مفيش دور تاني بيشوفها</span>
+              <span class="o-tier-who">أدمن</span>
+            </div>
+            <div class="o-chips">
+              <span class="o-chip o-chip--adm">${I.shield}الإعدادات</span>
+              <span class="o-chip o-chip--adm">${I.shield}الترخيص</span>
+              <span class="o-chip o-chip--adm">${I.shield}النسخ الاحتياطي</span>
+              <span class="o-chip o-chip--adm">${I.shield}الكوبونات</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="o-acc" data-anim="up">
+          <div class="o-acc-h">
+            <span class="o-ibx o-moss">${I.eye}</span>
+            <b>المحاسب</b>
+            <span class="pill ok">قراءة فقط</span>
+          </div>
+          <div class="o-acc-f">
+            <span class="pill">فترات مقفولة فقط</span>
+            <span class="pill">حركات الفترة المفتوحة — بدون أرقام كاش</span>
+            <span class="pill bad">مفيش بيع</span>
+            <span class="pill bad">مفيش إعدادات</span>
+          </div>
+        </div>
+
+        <div class="o-foot" data-anim="up">
+          <span class="dot-live"></span>
+          <span>الصلاحية بتتحقق على السيرفر — <b>مش على الشاشة</b>.</span>
+        </div>
+      </div>`
+  });
+
+  /* ========================================================== 11 · inventory */
+  S.push({
+    order: 11,
+    id: 'inventory',
+    html: `
+      <div class="wrap o-inv">
+        <div class="o-head">
+          <p class="eyebrow" data-anim="up">المخزون والوصفات</p>
+          <h2 class="h2" data-anim="up">كل بيعة بتنزل من المخزون… لوحدها</h2>
+        </div>
+
+        <div class="o-flow" data-anim="up">
+          <div class="o-node o-node--prod">
+            <div class="o-node-h"><span class="o-ibx o-saff">${I.bag}</span>المنتج</div>
+            <div class="o-node-b"><b>برجر دبل</b> · <span class="num">120.00</span> ج.م</div>
+          </div>
+          <div class="o-arw">${I.arrowL}</div>
+          <div class="o-node o-node--rec">
+            <div class="o-node-h"><span class="o-ibx o-moss">${I.layers}</span>الوصفة</div>
+            <div class="o-rec">
+              <div class="o-rec-r"><span>خبز</span><em><span class="num">1</span> قطعة</em></div>
+              <div class="o-rec-r"><span>لحمة</span><em><span class="num">150</span> جم</em></div>
+              <div class="o-rec-r"><span>جبنة</span><em><span class="num">2</span> شريحة</em></div>
+            </div>
+          </div>
+          <div class="o-arw">${I.arrowL}</div>
+          <div class="o-node">
+            <div class="o-node-h"><span class="o-ibx">${I.flask}</span>المكوّن</div>
+            <div class="o-rec">
+              <div class="o-rec-r"><span>خبز</span><em><span class="num">40</span> قطعة</em></div>
+              <div class="o-rec-r"><span>لحمة</span><em><span class="num">8.0</span> كجم</em></div>
+              <div class="o-rec-r"><span>جبنة</span><em><span class="num">3</span> علبة</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="o-branches" data-anim="up">
+          <div class="o-branch o-branch--sell">
+            <div class="o-branch-h">${I.minus}بيع</div>
+            <span class="o-branch-p">خصم تلقائي من المكوّنات</span>
+          </div>
+          <div class="o-branch o-branch--void">
+            <div class="o-branch-h">${I.replay}إلغاء أوردر</div>
+            <span class="o-branch-p">المكوّنات بترجع للمخزون</span>
+          </div>
+          <div class="o-branch o-branch--waste">
+            <div class="o-branch-h">${I.trash}هالك</div>
+            <span class="o-branch-p">بسبب إجباري — وبقيمته</span>
+          </div>
+          <div class="o-branch o-branch--count">
+            <div class="o-branch-h">${I.scale}جرد</div>
+            <span class="o-branch-p">الفرق بيتسجل تسوية</span>
+          </div>
+        </div>
+
+        <div class="o-stock" data-anim="up">
+          <div class="o-stock-h"><b>تقرير المخزون والاستهلاك</b><span>الفترة #212 · لكل فترة</span></div>
+          <table class="o-tbl">
+            <thead>
+              <tr><th>الصنف</th><th>أول</th><th>وارد</th><th>مستهلك</th><th>هالك</th><th>آخر</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>لحمة مفرومة<span class="o-u">كجم</span></td>
+                <td class="num">12.500</td><td class="num o-pos">5.000</td><td class="num">9.200</td><td class="num">0.300</td><td class="num">8.000</td>
+              </tr>
+              <tr>
+                <td>خبز برجر<span class="o-u">قطعة</span></td>
+                <td class="num">40</td><td class="num o-pos">120</td><td class="num">148</td><td class="num">2</td><td class="num">10</td>
+              </tr>
+              <tr class="o-negrow">
+                <td>جبنة شرائح<span class="o-u">علبة</span></td>
+                <td class="num">3</td><td class="num o-pos">2</td><td class="num">5.400</td><td class="num">0</td><td class="num o-neg">-0.400</td>
+              </tr>
+              <tr>
+                <td>بطاطس مقلية<span class="o-u">كجم</span></td>
+                <td class="num">18</td><td class="num o-pos">10</td><td class="num">12.600</td><td class="num">1.200</td><td class="num">14.200</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="o-foot" data-anim="up">
+          <span class="pill bad">بالسالب</span>
+          <span>المخزون ممكن ينزل تحت الصفر — وبيظهر بالأحمر لحد ما تسجل <b>وارد</b>.</span>
+        </div>
+      </div>`
+  });
+
+  /* ============================================================ 12 · reports */
+  S.push({
+    order: 12,
+    id: 'reports',
+    html: `
+      <div class="wrap o-rep">
+        <div class="o-head">
+          <p class="eyebrow" data-anim="up">التقارير والدرج</p>
+          <h2 class="h2" data-anim="up">الدرج بيتقفل على رقم… والتقرير بيطلع جاهز</h2>
+        </div>
+
+        <div class="o-rep-grid">
+          <div class="o-report" data-anim="up">
+            <div class="o-paper">
+              <div class="o-paper-top">
+                <span class="o-paper-mark">${I.mark}</span>
+                <span class="o-paper-t">تقرير الفترة</span>
+                <span class="o-paper-s">الفترة #212<br>14:00 ← 23:50</span>
+              </div>
+              <div class="o-pkpis">
+                <div class="o-pkpi"><span>مبيعات كاش</span><b class="num">8,430</b></div>
+                <div class="o-pkpi"><span>صافي الطيارين</span><b class="num">3,210</b></div>
+                <div class="o-pkpi"><span>المصاريف</span><b class="num">1,120</b></div>
+                <div class="o-pkpi o-pkpi--neg"><span>فرق الدرج</span><b class="num">-120</b></div>
+              </div>
+              <table class="o-ptbl">
+                <thead>
+                  <tr><th>أوردر</th><th>النوع</th><th>الإجمالي</th><th>الدفع</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num">#1023</td><td class="o-void">صالة — ملغي</td><td class="num o-void">120.00</td><td>كاش</td></tr>
+                  <tr><td class="num">#1024</td><td>صالة</td><td class="num">240.00</td><td>كاش</td></tr>
+                  <tr><td class="num">#1025</td><td>دليفري</td><td class="num">185.00</td><td>فيزا</td></tr>
+                  <tr><td class="num">#1026</td><td>تيك أواي</td><td class="num">95.00</td><td>كاش</td></tr>
+                </tbody>
+              </table>
+              <div class="o-paper-f">+ كل الأوردرات والإلغاءات والمصاريف وتقفيلات الطيارين وسجل الحركات.</div>
+            </div>
+            <div class="o-actions">
+              <span class="o-btn">${I.doc}تقرير الفترة الكامل</span>
+              <span class="o-btn o-btn--solid">${I.printer}طباعة A4</span>
+            </div>
+          </div>
+
+          <div class="o-drawer" data-anim="up">
+            <div class="o-eq">
+              <div class="o-eq-row" style="--i:0"><span class="o-eq-op"></span><span class="o-eq-l">رصيد البداية</span><span class="o-eq-v num">1,250</span></div>
+              <div class="o-eq-row" style="--i:1"><span class="o-eq-op o-plus">+</span><span class="o-eq-l">مبيعات كاش</span><span class="o-eq-v num">8,430</span></div>
+              <div class="o-eq-row" style="--i:2"><span class="o-eq-op o-plus">+</span><span class="o-eq-l">صافي الطيارين</span><span class="o-eq-v num">3,210</span></div>
+              <div class="o-eq-row" style="--i:3"><span class="o-eq-op o-minus">−</span><span class="o-eq-l">المصاريف</span><span class="o-eq-v num">1,120</span></div>
+              <div class="o-eq-row" style="--i:4"><span class="o-eq-op o-plus">+</span><span class="o-eq-l">المرتجع</span><span class="o-eq-v num">180</span></div>
+              <div class="o-eq-total" style="--i:5"><span class="o-eq-op">=</span><span class="o-eq-l">المتوقع في الدرج</span><span class="o-eq-v num">11,950</span></div>
+            </div>
+            <div class="o-eq-out">
+              <div class="o-eq-box" style="--i:6"><span>الكاش المعدود</span><b class="num">11,830</b></div>
+              <div class="o-eq-box o-eq-box--diff" style="--i:7"><span>الفرق</span><b class="num">-120</b></div>
+            </div>
+            <div class="o-note">
+              <span class="pill on">للمدير والأدمن فقط</span>
+              <span class="pill">المحاسب: الفترات المقفولة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="o-foot" data-anim="up">
+          <span class="dot-live"></span>
+          <span>الكاش المباشر بس هو اللي بيدخل الدرج — <b>الفيزا وإنستا باي ليهم رقم مرجعي</b> ومش داخلين في العد.</span>
+        </div>
+      </div>`
+  });
+
+  /* ============================================================== 13 · email */
+  S.push({
+    order: 13,
+    id: 'email',
+    html: `
+      <div class="wrap o-mail">
+        <div class="o-head">
+          <p class="eyebrow" data-anim="up">الإيميلات التلقائية</p>
+          <h2 class="h2" data-anim="up">التقرير والإشعار… بيوصلوا لوحدهم</h2>
+        </div>
+
+        <div class="o-events">
+          <div class="o-ev" data-anim="up">
+            <span class="o-ibx o-saff">${I.doc}</span>
+            <span class="o-ev-b">
+              <b>قفل الفترة</b>
+              <span>تقرير الفترة الكامل PDF — كل الأقسام</span>
+            </span>
+            <span class="o-ev-arw">${I.arrowL}</span>
+            <span class="o-ibx o-moss">${I.mail}</span>
+          </div>
+          <div class="o-ev" data-anim="up">
+            <span class="o-ibx o-brick">${I.void}</span>
+            <span class="o-ev-b">
+              <b>إلغاء أوردر كامل</b>
+              <span>رقم الأوردر · الأصناف · السبب · اللي لغى ووقته</span>
+            </span>
+            <span class="o-ev-arw">${I.arrowL}</span>
+            <span class="o-ibx o-moss">${I.mail}</span>
+          </div>
+        </div>
+
+        <div class="o-queue" data-anim="up">
+          <div class="o-q-head">
+            <b>طابور الإرسال</b>
+            <span>مش بيعطّل القفل ولا الإلغاء — بيشتغل في الخلفية</span>
+          </div>
+          <div class="o-q-rail">
+            <span class="o-q-dot"></span>
+            <div class="o-qstage">
+              <span class="o-q-n">1</span>
+              <b>بانتظار الـ PDF</b>
+              <span class="o-qsub">التقرير بيتجهّز</span>
+            </div>
+            <div class="o-qstage">
+              <span class="o-q-n">2</span>
+              <b>في الطابور</b>
+              <span class="o-qsub">مستني دوره</span>
+            </div>
+            <div class="o-qstage o-ok">
+              <span class="o-q-n">3</span>
+              <b>تم الإرسال</b>
+              <span class="o-qsub">وصل لقائمة الاستقبال</span>
+            </div>
+          </div>
+          <div class="o-q-fb">
+            <span class="o-lab">لو النت واقع</span>
+            <span class="o-q-retry">إعادة محاولة بعد <b>دقيقة · 5 · 15 · ساعة</b> ثم <b>كل 3 ساعات</b></span>
+            <span class="o-q-fail">${I.warn}فشلت <span class="o-q-btn">${I.replay}إعادة إرسال</span></span>
+          </div>
+        </div>
+
+        <div class="o-foot" data-anim="up">
+          <span class="dot-live"></span>
+          <span>قائمة استقبال واحدة لحد <b>10 إيميلات</b> — وكل إشعار ليه تشغيل/إيقاف لوحده.</span>
+        </div>
+      </div>`
+  });
+
+  /* ============================================================== 14 · trust */
+  S.push({
+    order: 14,
+    id: 'trust',
+    html: `
+      <div class="wrap center o-trust">
+        <p class="eyebrow" data-anim="up">الثقة والتسليم</p>
+        <h2 class="h2" data-anim="up">تسيبه شغال… وهو معاك</h2>
+        <p class="o-lead" data-anim="up">
+          ترخيص أوفلاين مربوط بجهازك، نسخة احتياطية بضغطة، ودعم فني وقت ما تحتاجه —
+          من غير ما تقلق على بياناتك ولا على يوم شغل.
+        </p>
+
+        <div class="o-cards" data-anim="up">
+          <div class="o-tcard">
+            <span class="o-ibx o-saff">${I.award}</span>
+            <b>ترخيص موقّع</b>
+            <span class="o-tsub">مربوط بالجهاز · بيتحقق أوفلاين</span>
+          </div>
+          <div class="o-tcard">
+            <span class="o-ibx o-saff">${I.bell}</span>
+            <b>تنبيه قبل الانتهاء</b>
+            <span class="o-tsub">5 أيام قبل · والتجديد بكود</span>
+          </div>
+          <div class="o-tcard">
+            <span class="o-ibx o-saff">${I.down}</span>
+            <b>نسخة احتياطية</b>
+            <span class="o-tsub">ملف واحد · بضغطة واحدة</span>
+          </div>
+          <div class="o-tcard">
+            <span class="o-ibx o-saff">${I.headset}</span>
+            <b>دعم فني مؤقت</b>
+            <span class="o-tsub">كود بصلاحيات أدمن لساعات</span>
+          </div>
+        </div>
+
+        <div class="o-grade" data-anim="up">
+          <span class="o-ibx o-saff">${I.shield}</span>
+          <b>لو الترخيص خلص</b>
+          <span>وضع قراءة فقط: البيع بيتوقف — الدخول والتقارير شغالين زي ما هما.</span>
+        </div>
+
+        <div class="o-close">
+          <div class="o-close-rule" data-anim="line"></div>
+          <div class="o-close-mark" data-anim="zoom">${I.mark}</div>
+          <p class="o-close-line" data-anim="up">درجك مظبوط… ودماغك مرتاحة.</p>
+          <p class="o-close-sub" data-anim="up">رواج — نظام نقطة بيع لمشاريع صغيرة · عربي · أوفلاين · بيحسب لوحده.</p>
+        </div>
+      </div>`
+  });
+})();
+
+</script>
+<script>
+/* js/deck.js */
+/* ============================================================================
+   Rawag — deck engine
+   Slides are plain definitions pushed onto window.SLIDES by js/slides-*.js:
+       (window.SLIDES = window.SLIDES || []).push({
+         order: 6,            // sort key; lower = earlier
+         id: 'pos',           // used for the URL hash
+         theme: 'light',      // optional: 'light' | 'dark' (per-slide background)
+         html: `...markup...` // or render() => html
+       });
+   The engine renders them all once, then animates between them.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var SLIDES = (window.SLIDES = window.SLIDES || []);
+  var deck = document.getElementById('deck');
+  var progFill = document.getElementById('progFill');
+  var curEl = document.getElementById('cur');
+  var totalEl = document.getElementById('total');
+  var dotsEl = document.getElementById('dots');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnFull = document.getElementById('btnFull');
+  var hintEl = document.getElementById('hint');
+
+  var index = 0;
+  var sections = [];
+  var dots = [];
+  var locked = false;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------ build */
+  function build() {
+    var items = SLIDES.slice().sort(function (a, b) {
+      return (a.order || 0) - (b.order || 0);
+    });
+
+    items.forEach(function (def, i) {
+      var sec = document.createElement('section');
+      sec.className = 'slide';
+      sec.id = 'slide-' + (def.id || i + 1);
+      sec.setAttribute('role', 'group');
+      sec.setAttribute('aria-roledescription', 'شريحة');
+      sec.setAttribute('aria-label', (i + 1) + ' من ' + items.length);
+      if (def.theme) sec.setAttribute('data-theme', def.theme);
+      sec.__def = def;
+      sec.innerHTML = def.html || (typeof def.render === 'function' ? def.render() : '');
+      deck.appendChild(sec);
+      sections.push(sec);
+    });
+
+    totalEl.textContent = sections.length;
+
+    // dot navigation
+    sections.forEach(function (sec, i) {
+      var b = document.createElement('button');
+      b.className = 'dot';
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'اذهب إلى الشريحة ' + (i + 1));
+      b.addEventListener('click', function () { go(i); });
+      dotsEl.appendChild(b);
+      dots.push(b);
+    });
+  }
+
+  /* ------------------------------------------------------------ stagger */
+  function primeStagger(section) {
+    var els = section.querySelectorAll('[data-anim]');
+    for (var i = 0; i < els.length; i++) {
+      // cap the cascade so long lists don't wait forever
+      els[i].style.setProperty('--d', Math.min(i, 9));
+    }
+  }
+
+  /* ------------------------------------------------------------ navigate */
+  function go(n) {
+    n = Math.max(0, Math.min(sections.length - 1, n));
+    if (n === index && sections[n].classList.contains('is-active')) return;
+    if (locked && !reduced) return;
+    locked = true;
+
+    var prev = sections[index];
+    var next = sections[n];
+
+    if (prev && prev !== next) {
+      prev.classList.remove('is-active');
+      prev.classList.toggle('is-before', n < index);
+    }
+    index = n;
+
+    // force a reflow so the entering transition restarts from its initial state
+    void next.offsetWidth;
+    next.classList.remove('is-before');
+    next.classList.add('is-active');
+
+    updateChrome();
+    // replaceState can throw on file:// in some builds — never let that break navigation
+    try {
+      if (history.replaceState) history.replaceState(null, '', '#' + (next.id || ''));
+    } catch (err) { /* ignore */ }
+
+    // lets a slide restart its own JS-driven animation on every visit
+    try {
+      window.dispatchEvent(new CustomEvent('slide:enter', {
+        detail: { section: next, index: index, def: next.__def }
+      }));
+    } catch (err) { /* no-op */ }
+
+    window.setTimeout(function () { locked = false; }, reduced ? 30 : 420);
+  }
+
+  function updateChrome() {
+    var pct = sections.length > 1 ? (index / (sections.length - 1)) * 100 : 100;
+    progFill.style.width = pct + '%';
+    curEl.textContent = index + 1;
+    btnPrev.disabled = index === 0;
+    btnNext.disabled = index === sections.length - 1;
+    dots.forEach(function (d, i) {
+      d.classList.toggle('on', i === index);
+      d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+    });
+  }
+
+  function next() { go(index + 1); }
+  function prev() { go(index - 1); }
+
+  /* ------------------------------------------------------------ input */
+  function isInteractive(el) {
+    if (!el || !el.closest) return false;
+    return !!el.closest('a,button,input,select,textarea,label,[role="button"],.no-swipe');
+  }
+
+  // keyboard — RTL deck: left = forward, right = back
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowLeft': case 'PageDown': case 'ArrowDown': case ' ': case 'Enter':
+        e.preventDefault(); next(); break;
+      case 'ArrowRight': case 'PageUp': case 'ArrowUp': case 'Backspace':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(sections.length - 1); break;
+      case 'f': case 'F': e.preventDefault(); toggleFull(); break;
+    }
+  });
+
+  // wheel with debounce
+  var wheelLock = 0;
+  deck.addEventListener('wheel', function (e) {
+    var now = Date.now();
+    if (now - wheelLock < 700) { e.preventDefault(); return; }
+    if (Math.abs(e.deltaY) < 12) return;
+    wheelLock = now;
+    e.preventDefault();
+    if (e.deltaY > 0) next(); else prev();
+  }, { passive: false });
+
+  // touch / pointer swipe
+  var startX = 0, startY = 0, tracking = false, moved = false;
+  deck.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (isInteractive(e.target)) { tracking = false; return; }
+    tracking = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+  }, { passive: true });
+
+  deck.addEventListener('pointerup', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    moved = true;
+    // swipe left = forward (matches the on-screen arrows)
+    if (dx < 0) next(); else prev();
+    hideHint();
+  }, { passive: true });
+
+  deck.addEventListener('pointercancel', function () { tracking = false; }, { passive: true });
+
+  // click/tap zones as a fallback for touch screens without swipe
+  deck.addEventListener('click', function (e) {
+    if (moved) { moved = false; return; }
+    if (isInteractive(e.target)) return;
+    // don't hijack text selection
+    if (String(window.getSelection ? window.getSelection() : '') !== '') return;
+    var half = window.innerWidth / 2;
+    if (e.clientX < half) next(); else prev();
+  });
+
+  btnPrev.addEventListener('click', function () { prev(); hideHint(); });
+  btnNext.addEventListener('click', function () { next(); hideHint(); });
+
+  function toggleFull() {
+    var d = document;
+    if (!d.fullscreenElement) {
+      var el = d.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else if (d.exitFullscreen) {
+      d.exitFullscreen().catch(function () {});
+    }
+  }
+  btnFull.addEventListener('click', toggleFull);
+
+  // hint dismissal
+  function hideHint() {
+    if (hintEl && !hintEl.classList.contains('hide')) hintEl.classList.add('hide');
+  }
+  ['pointerdown', 'keydown', 'wheel'].forEach(function (ev) {
+    window.addEventListener(ev, function () { window.setTimeout(hideHint, 1200); }, { once: true, passive: true });
+  });
+
+  /* ------------------------------------------------------------ boot */
+  function startAt() {
+    var hash = (location.hash || '').replace('#', '');
+    if (hash) {
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].id === hash) return i;
+      }
+    }
+    var q = new URLSearchParams(location.search).get('slide');
+    if (q) {
+      var n = parseInt(q, 10);
+      if (!isNaN(n)) return n - 1; // 1-based in the URL
+    }
+    return 0;
+  }
+
+  function init() {
+    // ?still=1 → freeze every animation/transition (used for deterministic
+    // screenshots / visual QA). Harmless in normal presentation.
+    try {
+      if (new URLSearchParams(location.search).get('still')) {
+        document.documentElement.classList.add('deck-still');
+      }
+    } catch (err) { /* ignore */ }
+
+    build();
+    sections.forEach(primeStagger);
+    index = 0;
+    // activate without transition on first paint
+    sections[0].classList.add('is-active');
+    updateChrome();
+    document.body.classList.remove('is-loading');
+
+    var target = startAt();
+    if (target > 0) {
+      // Deep link: jump with transitions disabled so opening index.html?slide=12
+      // shows slide 12 immediately instead of fading from the cover.
+      document.documentElement.classList.add('deck-instant');
+      sections[0].classList.remove('is-active');
+      go(target);
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('deck-instant');
+      }, 140);
+    }
+
+    // deep links while presenting
+    window.addEventListener('hashchange', function () {
+      var h = (location.hash || '').replace('#', '');
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].id === h && i !== index) { go(i); return; }
+      }
+    });
+
+    // keep vh honest on mobile browsers with dynamic toolbars
+    function setVH() {
+      document.documentElement.style.setProperty('--vh', window.innerHeight * 0.01 + 'px');
+    }
+    setVH();
+    window.addEventListener('resize', setVH, { passive: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
